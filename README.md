@@ -1,6 +1,6 @@
 # Guía maestra — Álgebra · Prueba Final (USACH)
 
-Hecha por **Bond 🐶** para la PRUEBA FINAL de Álgebra (prof. Juan Macías, programa vespertino, Ing. de Ejecución Industrial), martes 22 de diciembre de 2026. Todo el semestre: unidades 0 a 5.
+Hecha por **Bond 🐶** para la PRUEBA FINAL de Álgebra (prof. Juan Macías, programa vespertino, Ing. de Ejecución Industrial), martes 29 de diciembre de 2026 (dato de la clase 12; el 5-ene es la recuperativa). Todo el semestre: unidades 0 a 5.
 
 Enlace: https://safary16.github.io/guia-maestra-algebra/
 
