@@ -181,6 +181,66 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
 .flashctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 .flashstat{text-align:center;font-size:.82rem;color:var(--muted);margin-top:6px}
 </style>
+
+<style id="v3-theme">
+:root{
+  --bg:#0a0d1a; --card:#151a2e; --ink:#eef1ff; --muted:#98a4c9; --line:#2a3153;
+  --accent:#8b6cff; --accent-soft:#1d1a3f; --ok:#3ddc97; --ok-soft:#102b23;
+  --bad:#ff6b7a; --bad-soft:#331a20; --warn:#ffc14d; --warn-soft:#33290f;
+  --red:#ff6b7a; --amber:#ffc14d; --green:#3ddc97;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+body{
+  background:
+    radial-gradient(1000px 520px at 85% -5%, rgba(139,108,255,.24), transparent 55%),
+    radial-gradient(820px 420px at -10% 25%, rgba(61,220,151,.10), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+}
+.hero{
+  background: linear-gradient(135deg, #2b2357 0%, #171c33 55%, #10292b 100%);
+  border: 1px solid #3c3579;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 24px 60px -24px rgba(139,108,255,.8);
+}
+h2.sechead{font-size:1.45rem}
+.sec .card,.problem,.quiz,.lab,.flashcard,.planitem,.steps .step{border-radius:16px}
+.problem.solved{background:linear-gradient(180deg,var(--ok-soft),var(--card) 60%)}
+a{color:#b7a6ff}
+.kicker{color:#b7a6ff}
+.pill.red{background:rgba(255,107,122,.12)}
+.pill.amber{background:rgba(255,193,77,.10)}
+.pill.green{background:rgba(61,220,151,.10)}
+details.src summary, details.feyn summary{color:var(--muted)}
+.xpbar{max-width:880px;margin:6px auto 0;display:flex;gap:10px;align-items:center;font-size:.78rem;color:var(--muted)}
+.xpbar .lv{padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.xpbar .xp{margin-left:auto;color:var(--warn);font-weight:700}
+
+/* matrices rendered from [[..],[..]] */
+.mx{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .18em;line-height:1.25}
+.mx .b{display:inline-block;width:.22em;align-self:stretch;border-top:2px solid currentColor;border-bottom:2px solid currentColor;margin:0 0}
+.mx .b.l{border-left:2px solid currentColor;border-radius:3px 0 0 3px}
+.mx .b.r{border-right:2px solid currentColor;border-radius:0 3px 3px 0}
+.mx .g{display:inline-grid;gap:.12em .55em;padding:.08em .28em;text-align:center;font-size:.96em}
+.mx .g span{white-space:nowrap}
+.tr-hint{color:var(--ok);font-weight:600}
+#tr-out b{color:var(--ok)}
+</style>
+
+
+<style id="v3-mas">
+html{font-size:17.5px}
+body{font-size:17.5px; line-height:1.6}
+h1.hero-title{font-size:1.8rem; line-height:1.15}
+h2.sechead{font-size:1.5rem}
+.card{padding:16px 18px}
+.ill{display:block;width:100%;max-width:560px;margin:10px auto 4px;border-radius:16px;background:rgba(139,108,255,.07);border:1px solid var(--line)}
+.timeline{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.tlc{flex:1 1 170px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)}
+.tlc b{display:block;font-size:.95rem}
+.tlc span{font-size:.8rem;color:var(--muted)}
+.tlc.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.tlc.off{border-style:dashed;opacity:.75}
+</style>
 </head>
 <body>
 <header class="top">
@@ -258,7 +318,20 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     «Les voy a permitir usar <b>Matlab, Wolfram Alpha y GeoGebra</b>; si alguien tiene otra sugerencia de software tipo calculadora, comuníquenmelo pronto» (clase 9 [96:06]). Y sobre el contenido: «en la prueba va a ser un par de matrices o invertir alguna matriz» (clase 9 [03:20]). Las respuestas <b>exactas con √ son válidas</b> — no obliga a decimales (clase 9 [103:02]). El profe recomienda Matlab sobre Wolfram porque el workspace guarda variables (clase 9 [97:16]).
   </div>
 
-  <h2 style="margin-top:26px">Plan de fuego</h2>
+    <div class="card" style="border-color:var(--line)">
+    <div class="kicker">Lo que realmente se vio en las clases grabadas</div>
+    <h4 style="font-size:1.05rem;margin-top:4px">🗺️ El mapa real (orden que siguió el profe)</h4>
+    <div class="timeline">
+      <div class="tlc"><b>Clases 1–2</b><span>Números, funciones y trigonometría (U0)</span></div>
+      <div class="tlc hot"><b>Clases 3–5</b><span>🔢 MATRICES: det, inversa, adjunta, sistemas</span></div>
+      <div class="tlc hot"><b>Clases 6–9</b><span>➡️ VECTORES: punto, cruz, ángulos, áreas</span></div>
+      <div class="tlc hot"><b>Clases 10–12</b><span>🧩 Espacios vectoriales, bases, cambio de base</span></div>
+      <div class="tlc off"><b>No apareció</b><span>sucesiones/binomio · polinomios · complejos</span></div>
+    </div>
+    <p class="small muted" style="margin-top:6px">Mapa hecho con las 17 transcripciones + frames de los videos. El programa oficial tiene 6 unidades, pero las clases grabadas llegan hasta bases (U1.3) y matrices (U2).</p>
+  </div>
+
+<h2 style="margin-top:26px">Plan de fuego</h2>
   <p class="small muted">Bloques cortos, en este orden. Si andas corto de tiempo, haz 1, 2 y 3 primero: ahí está la mitad de la nota.</p>
   <ul class="plan">
     <li class="planitem"><input type="checkbox" data-plan="b1"><div><b>Bloque 1 · 45 min · Vectores y espacios vectoriales (U1)</b><span>La unidad con más resueltos del profe. Módulo 1.</span></div></li>
@@ -396,6 +469,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
 <!-- ============ UNIDAD 0 · FUNDAMENTOS ============ -->
 <section class="sec" id="u0">
   <h2 class="sechead"><span class="modnum">0</span> Fundamentos: números, exponentes y trigonometría <span class="pill amber">🟡</span><span class="meta">sem 1–2 · ~20 min</span></h2>
+  <svg class="ill" data-ill="u0" viewBox="0 0 560 120" aria-hidden="true"></svg>
 
   <div class="card lead-card">
     <p class="idea">Nada de esto es difícil, y todo se usa después: los exponentes en las potencias, la factorización en las raíces de polinomios y la trigonometría en el argumento de los complejos.</p>
@@ -531,6 +605,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
 <!-- ============ UNIDAD 1 · VECTORES ============ -->
 <section class="sec" id="u1">
   <h2 class="sechead"><span class="modnum">1</span> Vectores y espacios vectoriales <span class="pill red">🔴</span><span class="meta">sem 3–5 · ~45 min</span></h2>
+  <svg class="ill" data-ill="u1" viewBox="0 0 560 120" aria-hidden="true"></svg>
 
   <div class="card lead-card">
     <p class="idea">Un vector tiene módulo y dirección. Con producto punto mides ángulos; con producto cruz, áreas y perpendicularidad; con independencia lineal decides si algo es base.</p>
@@ -791,6 +866,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
 <!-- ============ UNIDAD 2 · MATRICES ============ -->
 <section class="sec" id="u2">
   <h2 class="sechead"><span class="modnum">2</span> Matrices, inversa y sistemas <span class="pill red">🔴</span><span class="meta">sem 6–8 · ~45 min</span></h2>
+  <svg class="ill" data-ill="u2" viewBox="0 0 560 120" aria-hidden="true"></svg>
 
   <div class="card lead-card">
     <p class="idea">Una matriz es una tabla que multiplica vectores. Invertirla es «dividir»; con eso resuelves sistemas, y con sistemas resuelves modelos que se repiten (estocásticas).</p>
@@ -973,6 +1049,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
 <!-- ============ UNIDAD 3 · SUCESIONES ============ -->
 <section class="sec" id="u3">
   <h2 class="sechead"><span class="modnum">3</span> Sucesiones, series y binomio <span class="pill red">🔴</span><span class="meta">sem 9–11 · ~25 min</span></h2>
+  <svg class="ill" data-ill="u3" viewBox="0 0 560 120" aria-hidden="true"></svg>
 
   <div class="card lead-card">
     <p class="idea">«Se duplica» → progresión geométrica; «suma 3 cada vez» → aritmética; «a largo plazo» → serie infinita; «(a+b)ⁿ» → binomio. Reconocer el patrón es todo.</p>
@@ -1123,6 +1200,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
 <!-- ============ UNIDAD 4 · POLINOMIOS ============ -->
 <section class="sec" id="u4">
   <h2 class="sechead"><span class="modnum">4</span> Polinomios y funciones racionales <span class="pill red">🔴</span><span class="meta">sem 12–13 · ~30 min</span></h2>
+  <svg class="ill" data-ill="u4" viewBox="0 0 560 120" aria-hidden="true"></svg>
 
   <div class="card lead-card">
     <p class="idea">Una raíz es un regalo: si P(a)=0, entonces (x−a) divide a P. Divides, bajas el grado y repites. Así el profe desarmó polinomios de grado 6 y 8.</p>
@@ -1267,6 +1345,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
 <!-- ============ UNIDAD 5 · COMPLEJOS ============ -->
 <section class="sec" id="u5">
   <h2 class="sechead"><span class="modnum">5</span> Números complejos <span class="pill red">🔴</span><span class="meta">sem 14–15 · ~30 min</span></h2>
+  <svg class="ill" data-ill="u5" viewBox="0 0 560 120" aria-hidden="true"></svg>
 
   <div class="card lead-card">
     <p class="idea">Un complejo es un punto (a, b) del plano. Con módulo y ángulo lo conviertes en «recta polar» y las potencias se vuelven simples: multiplicas módulos y sumas ángulos.</p>
@@ -1503,6 +1582,32 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
 </section>
 
 <!-- ============ TARJETAS ============ -->
+
+  <div class="lab" id="lab-tr">
+    <div class="labtitle">🔁 <b>Matriz = transformación</b> — mira cómo deforma el plano (el det es el área)</div>
+    <div class="labrow">
+      <label>a <input id="tr-a" type="text" value="1"></label>
+      <label>b <input id="tr-b" type="text" value="2"></label>
+      <label>c <input id="tr-c" type="text" value="3"></label>
+      <label>d <input id="tr-d" type="text" value="4"></label>
+      <button type="button" class="btn primary" id="tr-btn">Aplicar</button>
+    </div>
+    <div class="labgrid">
+      <div id="tr-out" class="labout"></div>
+      <svg id="tr-svg" viewBox="-10 -10 20 20" width="250" height="250" aria-label="Transformación del plano por una matriz 2x2">
+        <g id="tr-grid" stroke="#8b93b522" stroke-width="0.05"></g>
+        <g stroke="#8b93b5" stroke-width="0.06" opacity="0.55">
+          <line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/>
+        </g>
+        <path id="tr-orig" fill="none" stroke="var(--accent)" stroke-dasharray="0.35 0.3" stroke-width="0.14"/>
+        <path id="tr-img" fill="rgba(139,108,255,.28)" stroke="var(--ok)" stroke-width="0.18"/>
+        <line id="tr-v1" stroke="var(--ok)" stroke-width="0.14"/>
+        <line id="tr-v2" stroke="var(--amber)" stroke-width="0.14"/>
+      </svg>
+    </div>
+    <p class="small muted">El cuadrado punteado es el cuadrado unitario. La figura de color es su imagen bajo la matriz [[a,b],[c,d]]: las columnas dicen a dónde van (1,0) y (0,1). Si el det es negativo, la figura se da vuelta.</p>
+  </div>
+
 <section class="sec" id="tarjetas">
   <h2 class="sechead"><span class="modnum">🃏</span> El mazo de Bond <span class="meta">recuerda sin mirar</span></h2>
   <p class="small muted">Lee la pregunta, intenta responder <b>en voz alta</b>, y recién ahí voltea. Si la sabías, pasa; si no, vuelve al final del mazo. Se guarda tu avance.</p>
@@ -1691,7 +1796,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
 <script>
 (function(){
   'use strict';
-  var KEY='bond-fisica-eval2-v1';
+  var KEY='bond-algebra-final-v1';
   var state={};
   try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){}
   if(!state.solved) state.solved={};
@@ -2097,6 +2202,170 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     });
     initDeck();
   }
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  /* ---------- render [[a,b],[c,d]] as real matrices ---------- */
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function splitRow(s){
+    s=s.trim();
+    if(s.indexOf(', ')>=0) return s.split(/\s*,\s+/);
+    return s.split(',');
+  }
+  function makeMatrix(inner){
+    if(inner.indexOf(',')<0 || inner.indexOf('|')>=0 || inner.length>400) return null;
+    var rows=inner.split(/\]\s*,\s*\[/);
+    if(rows.length<2) return null;
+    var out=rows.map(function(r){ return splitRow(r.replace(/^\s*\[/,'').replace(/\]\s*$/,'')); });
+    var cols=out[0].length;
+    if(cols<2) return null;
+    for(var i=0;i<out.length;i++) if(out[i].length!==cols) return null;
+    var html='<span class="mx" role="img" aria-label="matriz '+esc(inner)+'"><span class="b l"></span><span class="g" style="grid-template-columns:repeat('+cols+',auto)">';
+    for(var r=0;r<out.length;r++) for(var c=0;c<cols;c++) html+='<span>'+esc(out[r][c].replace(/^\s+|\s+$/g,''))+'</span>';
+    html+='</span><span class="b r"></span></span>';
+    var span=document.createElement('span'); span.innerHTML=html;
+    return span.firstChild;
+  }
+  function walk(node){
+    if(!node) return;
+    if(node.nodeType===3){
+      var t=node.nodeValue;
+      if(t.indexOf('[[')<0) return;
+      var re=/\[\[(.{1,400}?)\]\]/g, m, last=0, frag=null;
+      while((m=re.exec(t))){
+        var mx=makeMatrix(m[1]);
+        if(!mx) continue;
+        if(!frag) frag=document.createDocumentFragment();
+        if(m.index>last) frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+        frag.appendChild(mx); last=m.index+m[0].length;
+      }
+      if(frag){ if(last<t.length) frag.appendChild(document.createTextNode(t.slice(last))); node.parentNode.replaceChild(frag,node); }
+      return;
+    }
+    if(node.nodeType!==1) return;
+    var tag=node.tagName;
+    if(tag==='SCRIPT'||tag==='STYLE'||tag==='CODE'||tag==='TEXTAREA'||tag==='NOSCRIPT') return;
+    for(var i=node.childNodes.length-1;i>=0;i--) walk(node.childNodes[i]);
+  }
+  walk(document.body);
+
+  /* ---------- XP / level in header ---------- */
+  var lv=document.createElement('div'); lv.className='xpbar'; lv.id='xpbar';
+  lv.innerHTML='<span class="lv" id="lvname">🐣 Novato</span><span id="xptxt">0 XP</span><span class="xp" id="xpmax"></span>';
+  var header=document.querySelector('header.top');
+  if(header) header.appendChild(lv);
+  var LEVELS=[[0,'🐣 Novato'],[150,'📘 Aprendiz'],[300,'🧠 Estratega'],[450,'🕵️ Cazador'],[600,'🏆 Maestro']];
+  function paintXP(){
+    var st={}; try{ st=JSON.parse(localStorage.getItem('bond-algebra-final-v1')||'{}'); }catch(e){}
+    var solved=st && st.solved ? Object.keys(st.solved).length : 0;
+    var xp=solved*10;
+    var name='🐣 Novato'; for(var i=0;i<LEVELS.length;i++) if(xp>=LEVELS[i][0]) name=LEVELS[i][1];
+    var a=document.getElementById('lvname'), b=document.getElementById('xptxt');
+    if(a) a.textContent=name;
+    if(b) b.textContent=xp+' XP';
+  }
+  paintXP(); setInterval(paintXP, 1200);
+
+  /* ---------- matrix transformation widget ---------- */
+  function vnum(id){var e=document.getElementById(id); if(!e) return NaN; return parseFloat(String(e.value).replace(',','.'));}
+  function fnum(x,d){ if(!isFinite(x)) return '—'; if(Math.abs(x-Math.round(x))<1e-9) return String(Math.round(x)); return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toString().replace('.',','); }
+  function tr(){
+    var a=vnum('tr-a'), b=vnum('tr-b'), c=vnum('tr-c'), d=vnum('tr-d');
+    if([a,b,c,d].some(isNaN)) return;
+    var det=a*d-b*c;
+    var maxv=Math.max(1, Math.abs(a)+Math.abs(b), Math.abs(c)+Math.abs(d), Math.abs(a),Math.abs(b),Math.abs(c),Math.abs(d));
+    var k=7.5/maxv;
+    function pt(x,y){return [x*k, -y*k];}
+    function pathOf(arr){ return 'M '+arr.map(function(p){return p[0].toFixed(2)+' '+p[1].toFixed(2);}).join(' L ')+' Z'; }
+    var orig=[[0,0],[1,0],[1,1],[0,1]].map(function(p){return pt(p[0],p[1]);});
+    var img=[[0,0],[1,0],[1,1],[0,1]].map(function(p){return pt(a*p[0]+b*p[1], c*p[0]+d*p[1]);});
+    document.getElementById('tr-orig').setAttribute('d', pathOf(orig));
+    document.getElementById('tr-img').setAttribute('d', pathOf(img));
+    var v1=pt(a,c), v2=pt(b,d);
+    var l1=document.getElementById('tr-v1'), l2=document.getElementById('tr-v2');
+    l1.setAttribute('x1',0); l1.setAttribute('y1',0); l1.setAttribute('x2',v1[0]); l1.setAttribute('y2',v1[1]);
+    l2.setAttribute('x1',0); l2.setAttribute('y1',0); l2.setAttribute('x2',v2[0]); l2.setAttribute('y2',v2[1]);
+    var out='<b>det A</b> = ad − bc = ('+fnum(a,2)+')('+fnum(d,2)+') − ('+fnum(b,2)+')('+fnum(c,2)+') = <b>'+fnum(det,3)+'</b><br>';
+    out+='Área de la imagen del cuadrado unitario = |det| = <b>'+fnum(Math.abs(det),3)+'</b><br>';
+    out+='<span class="sm">(1,0) → ('+fnum(a,2)+', '+fnum(c,2)+') · (0,1) → ('+fnum(b,2)+', '+fnum(d,2)+')</span><br>';
+    if(Math.abs(det)<1e-12) out+='<span class="sm">det = 0 → el plano se aplasta a una línea o a un punto: <b>no hay inversa</b>.</span>';
+    else if(det<0) out+='<span class="sm">det &lt; 0 → la figura se da vuelta (orientación invertida).</span>';
+    else out+='<span class="sm">det &gt; 0 → conserva la orientación · área ×'+fnum(Math.abs(det),3)+'.</span>';
+    document.getElementById('tr-out').innerHTML=out;
+  }
+  ['tr-a','tr-b','tr-c','tr-d'].forEach(function(id){var e=document.getElementById(id); if(e) e.addEventListener('input',tr);});
+  var trb=document.getElementById('tr-btn'); if(trb) trb.addEventListener('click',tr);
+  var g=document.getElementById('tr-grid');
+  if(g){ var html=''; for(var i=-10;i<=10;i+=2){ html+='<line x1="'+i+'" y1="-10" x2="'+i+'" y2="10"/><line x1="-10" y1="'+i+'" x2="10" y2="'+i+'"/>'; } g.innerHTML=html; }
+  tr();
+})();
+</script>
+
+
+<script>
+(function(){
+  'use strict';
+  function el(tag,attrs){ var e=document.createElementNS('http://www.w3.org/2000/svg',tag); for(var k in attrs) e.setAttribute(k,attrs[k]); return e; }
+  var P={stroke:'#8b93b5', sw:'0.7', fill:'none'};
+  function add(svg, tag, attrs){ var e=el(tag,attrs); svg.appendChild(e); return e; }
+  function draw(id, kind){
+    var svg=document.querySelector('svg[data-ill="'+id+'"]'); if(!svg) return;
+    svg.innerHTML='';
+    var W=560,H=120;
+    if(kind==='u0'){ // seno y coseno
+      add(svg,'line',{x1:0,y1:60,x2:W,y2:60,stroke:'#8b93b5','stroke-width':0.6,opacity:.5});
+      var p1='',p2='';
+      for(var x=0;x<=W;x+=5){ var t=x/90; var y1=60-38*Math.sin(t), y2=60-38*Math.cos(t); p1+=(x?' L':'M')+x+' '+y1.toFixed(1); p2+=(x?' L':'M')+x+' '+y2.toFixed(1); }
+      add(svg,'path',{d:p1,stroke:'#8b6cff','stroke-width':2.2,fill:'none'});
+      add(svg,'path',{d:p2,stroke:'#3ddc97','stroke-width':2,fill:'none',opacity:.8});
+      add(svg,'text',{x:8,y:18,fill:'#8b6cff','font-size':11}); svg.lastChild.textContent='sen θ';
+      add(svg,'text',{x:60,y:18,fill:'#3ddc97','font-size':11}); svg.lastChild.textContent='cos θ';
+    } else if(kind==='u1'){ // u, v y u+v
+      add(svg,'line',{x1:20,y1:100,x2:540,y2:100,stroke:'#8b93b5','stroke-width':0.6,opacity:.4});
+      add(svg,'line',{x1:20,y1:100,x2:20,y2:10,stroke:'#8b93b5','stroke-width':0.6,opacity:.4});
+      var ox=40, oy=100;
+      add(svg,'line',{x1:ox,y1:oy,x2:220,y2:30,stroke:'#8b6cff','stroke-width':3}); 
+      add(svg,'line',{x1:ox,y1:oy,x2:330,y2:88,stroke:'#3ddc97','stroke-width':3});
+      add(svg,'line',{x1:220,y1:30,x2:510,y2:18,stroke:'#ffc14d','stroke-width':2.5,'stroke-dasharray':'3 3'});
+      add(svg,'line',{x1:330,y1:88,x2:510,y2:18,stroke:'#ffc14d','stroke-width':2.5,'stroke-dasharray':'3 3'});
+      add(svg,'line',{x1:ox,y1:oy,x2:510,y2:18,stroke:'#ffc14d','stroke-width':3.2});
+      add(svg,'text',{x:120,y:22,fill:'#8b6cff','font-size':14}); svg.lastChild.textContent='u';
+      add(svg,'text',{x:290,y:104,fill:'#3ddc97','font-size':14}); svg.lastChild.textContent='v';
+      add(svg,'text',{x:445,y:40,fill:'#ffc14d','font-size':14}); svg.lastChild.textContent='u + v';
+    } else if(kind==='u2'){ // transformación de cuadrado
+      var c=130, s=40;
+      add(svg,'path',{d:'M 40 100 L '+c+' 100 L '+c+' '+(100-s)+' L 40 '+(100-s)+' Z',fill:'rgba(139,108,255,.25)',stroke:'#8b6cff','stroke-width':2,'stroke-dasharray':'3 3'});
+      add(svg,'path',{d:'M 40 100 L '+(40+2*s)+' 100 L '+(40+3*s)+' '+(100-1.5*s)+' L '+(40+s)+' '+(100-1.5*s)+' Z',fill:'rgba(61,220,151,.25)',stroke:'#3ddc97','stroke-width':2.5});
+      add(svg,'text',{x:190,y:50,fill:'#98a4c9','font-size':12}); svg.lastChild.textContent='la matriz transforma el cuadrado unitario →';
+      add(svg,'text',{x:190,y:80,fill:'#3ddc97','font-size':14}); svg.lastChild.textContent='det = área de la figura (escala del área)';
+    } else if(kind==='u3'){ // barras que se duplican
+      var vals=[20,38,72,110,110], x0=40;
+      for(var i=0;i<5;i++){ var h=vals[i]*(i<4?1:0.0); var yy=105-h; add(svg,'rect',{x:x0+i*70,y:yy,width:44,height:Math.max(h,1),rx:6,fill: i===4?'#ffc14d':'#8b6cff',opacity:.85}); add(svg,'text',{x:x0+i*70+10,y:yy-6,fill:'#98a4c9','font-size':11}); svg.lastChild.textContent=(i<4?['a₁','a₂','a₃','a₄'][i]:''); }
+      add(svg,'text',{x:360,y:50,fill:'#98a4c9','font-size':12}); svg.lastChild.textContent='PG: cada término = anterior × razón';
+      add(svg,'text',{x:360,y:76,fill:'#3ddc97','font-size':13}); svg.lastChild.textContent='aₙ = a₁·rⁿ⁻¹';
+    } else if(kind==='u4'){ // parábola con raíces
+      add(svg,'line',{x1:20,y1:90,x2:540,y2:90,stroke:'#8b93b5','stroke-width':0.6,opacity:.5});
+      var pth=''; for(var x=20;x<=540;x+=4){ var u=(x-280)/60; var y=90-28*(u*u-1); pth+=(x===20?'M':'L')+x+' '+y.toFixed(1); }
+      add(svg,'path',{d:pth,stroke:'#8b6cff','stroke-width':2.6,fill:'none'});
+      add(svg,'circle',{cx:220,cy:90,r:5,fill:'#3ddc97'});
+      add(svg,'circle',{cx:340,cy:90,r:5,fill:'#3ddc97'});
+      add(svg,'text',{x:200,y:112,fill:'#3ddc97','font-size':11}); svg.lastChild.textContent='raíces: P(r)=0';
+      add(svg,'text',{x:400,y:30,fill:'#98a4c9','font-size':12}); svg.lastChild.textContent='si P(a)=0 → (x−a) es factor';
+    } else if(kind==='u5'){ // plano complejo con punto y ángulo
+      add(svg,'line',{x1:20,y1:60,x2:540,y2:60,stroke:'#8b93b5','stroke-width':0.6,opacity:.4});
+      add(svg,'line',{x1:280,y1:8,x2:280,y2:112,stroke:'#8b93b5','stroke-width':0.6,opacity:.4});
+      add(svg,'circle',{cx:280,cy:60,r:45,fill:'none',stroke:'#8b93b5','stroke-width':0.8,opacity:.5,'stroke-dasharray':'2 2'});
+      var ang=-52*Math.PI/180; var x1=280+45*Math.cos(ang), y1=60+45*Math.sin(ang);
+      add(svg,'line',{x1:280,y1:60,x2:x1,y2:y1,stroke:'#8b6cff','stroke-width':2.5});
+      add(svg,'circle',{cx:x1,cy:y1,r:5,fill:'#ffc14d'});
+      add(svg,'text',{x:x1+8,y:y1-4,fill:'#ffc14d','font-size':13}); svg.lastChild.textContent='z = a + bi';
+      add(svg,'text',{x:300,y:30,fill:'#98a4c9','font-size':12}); svg.lastChild.textContent='|z| = √(a²+b²) · σ = argumento (¡cuadrante!)';
+    }
+  }
+  ['u0','u1','u2','u3','u4','u5'].forEach(function(id,i){ draw(id, id); });
 })();
 </script>
 </body>
