@@ -207,8 +207,9 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
       <li><b>La prueba 2 es el martes 29 de diciembre</b> (clase 12 [03:04]: «El 29 habíamos quedado… en dos semanas»). El <b>5 de enero</b> es la <b>recuperativa</b>.</li>
       <li><b>Se cancela el trabajo de modelamiento</b>. La nota final se calcula con <b>1/3 prueba 1 + 1/3 prueba 2 + 1/3 tareas</b>.</li>
       <li><b>La Tarea 2</b> se entrega <b>el día de la prueba</b> y cuenta como coeficiente 2.</li>
-      <li>El profe anunció una <b>«clase final de ejercitación»</b> grabada (la sube al portal) — el 22-dic es la última clase.</li>
-      <li>«Pueden esperar algo similar [a la prueba 1], quizás un poquito menos extenso» (clase 12 [04:59]).</li>
+      <li>El profe anunció una <b>«clase final de ejercitación»</b> grabada (la sube al portal) — el 22-dic es la última clase. <b>Estén atentos al portal.</b></li>
+      <li>«Pueden esperar algo similar [a la prueba 1], quizás un poquito menos extenso» (clase 12 [04:59]). Ojo con el tiempo: la prueba 1 fue larga para quien no se maneja fluido → <b>entrena con reloj</b>.</li>
+      <li>Clase 12: «vamos a tener esta clase, la clase siguiente y esa grabación» → quedan <b>2 clases + la ayudantía extensa grabada</b> (22-dic y la de ejercitación).</li>
     </ul>
   </div>
 
@@ -403,6 +404,17 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
       <p class="simple">f(g(x)) es aplicar g y después f; la gráfica se traslada si cambias dentro o fuera de la función.</p>
       <p class="small muted">f(x−3): 3 a la derecha · f(x)−2: 2 abajo.</p>
     </div>
+    <div class="card concept">
+      <h4>Composición: el orden importa <span class="tag">clase 2</span></h4>
+      <p class="simple">f∘g significa «mete x en g y el resultado en f».</p>
+      <p class="small">Con f(x)=x² y g(x)=x+1:<br>f∘g = (x+1)² = x² + 2x + 1<br>g∘f = x² + 1<br><b>≠</b></p>
+      <p class="small muted">Trampa del profe: (x+1)² no es x²+1.</p>
+    </div>
+    <div class="card concept">
+      <h4>Dominio e inversa</h4>
+      <p class="simple">El dominio natural excluye lo que anula un denominador o deja raíz negativa.</p>
+      <p class="small">h(x)=1/(x−1) → dominio ℝ∖{1}.<br>Si f no es inyectiva, hay que restringir el dominio para invertir; las trigonométricas son el caso típico.</p>
+    </div>
   </div>
 
   <h3>Ejemplo resuelto · cos θ = −1/2, todos los ángulos en [0°, 360°)</h3>
@@ -521,6 +533,21 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
       <h4>Independencia lineal y base</h4>
       <p class="simple">Vectores independientes = ninguno es combinación de los otros.</p>
       <p class="small">c₁v₁ + c₂v₂ + … = 0 solo si todos cᵢ = 0.<br>En ℝ³: 3 vectores son base ⇔ det(v₁,v₂,v₃) ≠ 0.</p>
+    </div>    <div class="card concept">
+      <h4>¿Es espacio vectorial? <span class="tag">4 chequeos del profe</span></h4>
+      <p class="simple">Un conjunto es espacio vectorial si:</p>
+      <ol class="small" style="margin:4px 0 0;padding-left:18px">
+        <li>es cerrado bajo la suma; y</li>
+        <li>cerrado bajo el producto por escalar;</li>
+        <li>contiene el 0 (→ inverso aditivo);</li>
+        <li>el 1 multiplica sin cambiar.</li>
+      </ol>
+      <p class="small muted">Sirven los espacios de vectores, matrices y funciones (polinomiales, derivables…). Úsalos para justificar «este conjunto es un espacio vectorial».</p>
+    </div>
+    <div class="card concept">
+      <h4>¿Por qué dos paralelos no son base? <span class="tag">clase 12</span></h4>
+      <p class="simple">Multiplicar por un escalar solo alarga, achica o cambia el sentido; para cambiar la <b>dirección</b> hay que sumar un vector de otra dirección.</p>
+      <p class="small muted">Combinando dos vectores paralelos nunca sales de la misma recta: no generan el plano. De ahí «independiente» = ninguno es combinación del otro. La base canónica de ℝ² son î = (1,0) y ĵ = (0,1) — esos de los que ya hablábamos sin saberlo.</p>
     </div>
     <div class="card concept">
       <h4>Coordenadas en una base</h4>
