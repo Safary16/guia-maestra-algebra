@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Álgebra · Prueba Final — Guía maestra de Bond</title>
+<meta name="description" content="Guía maestra interactiva de Álgebra (USACH, prof. Macías) para la Prueba Final: fundamentos, vectores, matrices, sucesiones, polinomios y complejos.">
+<style>
+:root{
+  --bg:#f3f5fb; --card:#ffffff; --ink:#1a2133; --muted:#5f6c84; --line:#e0e6f0;
+  --accent:#2f5fd0; --accent-soft:#e6edff; --ok:#1f8a5b; --ok-soft:#e3f6ec;
+  --bad:#cf3d2f; --bad-soft:#fdebe8; --warn:#8a6400; --warn-soft:#fff4d6;
+  --red:#d6453a; --amber:#c98a12; --green:#2f8f5f; --shadow:0 2px 12px rgba(20,40,80,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11141b; --card:#191e29; --ink:#e9eef8; --muted:#9aa7bd; --line:#2b3345;
+    --accent:#7ea6ff; --accent-soft:#1e2a45; --ok:#5fd598; --ok-soft:#173227;
+    --bad:#ff8a7a; --bad-soft:#3a1d19; --warn:#ffd166; --warn-soft:#3a2f12;
+    --shadow:0 2px 12px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3,h4{line-height:1.2;margin:0}
+p{margin:8px 0}
+a{color:var(--accent)}
+sub{font-size:.75em}
+code{background:var(--accent-soft);padding:1px 5px;border-radius:6px;font-size:.92em}
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:880px;margin:0 auto}
+.brand{font-size:.98rem;white-space:nowrap}
+.brand .sub{color:var(--muted)}
+.countdown{font-size:.8rem;color:var(--muted);text-align:right;white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;max-width:880px;margin:8px auto 4px}
+#progbar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .4s}
+.progline{max-width:880px;margin:0 auto;font-size:.75rem;color:var(--muted);display:flex;gap:8px;justify-content:flex-end}
+/* nav */
+nav#nav{position:sticky;top:62px;z-index:25;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+.navscroll{display:flex;gap:6px;overflow-x:auto;max-width:880px;margin:0 auto;padding:0 16px;scrollbar-width:none}
+.navscroll::-webkit-scrollbar{display:none}
+.navscroll a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-size:.8rem;padding:6px 11px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.navscroll a:hover{border-color:var(--accent)}
+/* sections */
+section.sec{padding-top:26px;scroll-margin-top:118px}
+.hero{background:linear-gradient(135deg,var(--accent-soft),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.hero h1{font-size:1.55rem;letter-spacing:-.01em}
+.hero .lead{font-size:1.02rem;color:var(--muted)}
+.kicker{text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;color:var(--accent);font-weight:700}
+h2.sechead{font-size:1.35rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.modnum{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--accent);color:#fff;font-size:.9rem;flex:0 0 auto}
+.pill{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+.pill.red{color:var(--red);background:transparent;border-color:var(--red)}
+.pill.amber{color:var(--amber);border-color:var(--amber)}
+.pill.green{color:var(--green);border-color:var(--green)}
+.meta{font-size:.78rem;color:var(--muted);margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.lead-card{border-left:4px solid var(--accent)}
+.idea{font-size:1.06rem;font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.concept h4{font-size:.98rem;display:flex;gap:8px;align-items:baseline}
+.concept .tag{font-size:.68rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.concept .formal{font-size:.88rem;color:var(--muted);border-left:2px solid var(--line);padding-left:9px;margin-top:6px}
+.concept .simple{font-weight:500}
+.formula{font-size:1.05rem;text-align:center;padding:8px 6px;background:var(--accent-soft);border-radius:10px;margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.callout{border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.93rem}
+.trap{background:var(--bad-soft);border-left:4px solid var(--red)}
+.why{background:var(--accent-soft);border-left:4px solid var(--accent)}
+.tip{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.callout b{display:block;margin-bottom:2px}
+.principle{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--accent-soft)}
+.principle .pt{font-size:.86rem;font-weight:700;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.82rem;font-weight:600;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.chip.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);opacity:.7}
+.pline{font-size:.85rem;margin:6px 0 0}
+.think{background:var(--card);border:1px dashed var(--accent);border-radius:12px;padding:10px 14px;margin:10px 0 6px;font-size:.93rem}
+.think .t{display:block;color:var(--accent);font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.think ul{margin:4px 0 0;padding-left:18px}
+.think li{margin:3px 0}
+details.feyn{margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:.93rem}
+details.feyn summary{cursor:pointer;font-weight:600}
+details.feyn p{margin:8px 0 0}
+.qtable td:first-child{font-weight:600}
+ol.receta{padding-left:22px;margin:8px 0}
+ol.receta li{margin:5px 0}
+/* steps */
+.steps{margin:10px 0}
+.steps .hdr{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.95rem;margin-bottom:6px}
+.step{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:7px 0}
+.step.hide{display:none}
+.step .no{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:.76rem;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step .body{min-width:0}
+.step .body p{margin:0}
+.step.answer .no{background:var(--ok)}
+.stepctl{display:flex;gap:8px;align-items:center;margin-top:6px}
+.stepcount{font-size:.78rem;color:var(--muted);margin-left:auto}
+/* buttons & inputs */
+.btn{font:inherit;font-size:.86rem;font-weight:600;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .05s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.55;cursor:default}
+/* problems */
+.problem{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--card);box-shadow:var(--shadow)}
+.problem.solved{border-color:var(--ok);background:linear-gradient(180deg,var(--ok-soft),var(--card) 55%)}
+.problem .phead{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.problem .pid{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.problem .stmt{font-weight:500}
+.problem .stmt:first-of-type{margin-top:2px}
+.prob-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.prob-row input{width:130px;font:inherit;font-size:1rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.prob-row input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.unit{font-size:.86rem;color:var(--muted);font-weight:600}
+.prob-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.feedback{font-size:.9rem;margin-top:8px;font-weight:600;min-height:0}
+.feedback.ok{color:var(--ok)}
+.feedback.bad{color:var(--bad)}
+.feedback.warn{color:var(--warn)}
+.hint{display:none;background:var(--warn-soft);border-radius:10px;padding:8px 12px;margin-top:6px;font-size:.9rem}
+.hint.show{display:block}
+.solution{display:none;border-top:1px dashed var(--line);margin-top:10px;padding-top:8px;font-size:.93rem}
+.solution.show{display:block}
+.solution:before{content:"Solución";display:block;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.solution p{margin:6px 0}
+/* quiz */
+.quiz{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--card)}
+.quiz.solved{border-color:var(--ok)}
+.quiz .qtext{font-weight:600;margin:0 0 8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;font:inherit;font-size:.92rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);opacity:.75}
+.opt:disabled{cursor:default}
+.explain{display:none;margin:8px 0 0;font-size:.9rem;background:var(--accent-soft);border-radius:10px;padding:8px 12px}
+.explain.show{display:block}
+/* plan */
+.plan{list-style:none;padding:0;margin:8px 0}
+.planitem{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:var(--card)}
+.planitem input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent)}
+.planitem b{display:block;font-size:.95rem}
+.planitem span{font-size:.84rem;color:var(--muted)}
+details.src{margin-top:10px;font-size:.83rem;color:var(--muted)}
+details.src summary{cursor:pointer;font-weight:600}
+details.src ul{margin:6px 0;padding-left:18px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.timerbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#timer{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.3rem;font-weight:700}
+footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:520px){
+  .brand .sub{display:none}
+  h1.hero-title{font-size:1.3rem}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="toprow">
+    <div class="brand">🐶 <b>Bond</b> <span class="sub">· Álgebra — Guía maestra</span></div>
+    <div class="countdown" id="countdown">—</div>
+  </div>
+  <div class="bar"><div id="progbar"></div></div>
+  <div class="progline"><span id="progcount">0 / 0</span><span>·</span><span id="progtext">0% dominado</span></div>
+</header>
+
+<nav id="nav">
+  <div class="navscroll">
+    <a href="#inicio">Inicio</a>
+    <a href="#metodo">🧠 Método</a>
+    <a href="#u0">0 · Fundamentos</a>
+    <a href="#u1">1 · Vectores</a>
+    <a href="#u2">2 · Matrices</a>
+    <a href="#u3">3 · Sucesiones</a>
+    <a href="#u4">4 · Polinomios</a>
+    <a href="#u5">5 · Complejos</a>
+    <a href="#simulacro">Simulacro</a>
+    <a href="#formulas">Formulario</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ INICIO ============ -->
+<section class="sec" id="inicio">
+  <div class="hero">
+    <div class="kicker">USACH · Álgebra · Prof. Juan Macías · Programa Vespertino</div>
+    <h1 class="hero-title">Tu Prueba Final, en modo misión 🐶</h1>
+    <p class="lead">Martes 22 de diciembre. <b>Todo el semestre</b>: desde números y trigonometría hasta complejos, pasando por vectores, matrices, sucesiones y polinomios. Esta es la guía maestra: lo que de verdad pesa, explicado para que lo entiendas y lo resuelvas.</p>
+    <p class="small muted">Construida solo desde el material del profe Macías: programa oficial, PPT, apuntes, guías de propuestos y de resueltos — más las grabaciones de sus clases.</p>
+  </div>
+
+  <div class="card" style="border-color:var(--accent)">
+    <div class="kicker">El mapa del semestre</div>
+    <h4 style="font-size:1.05rem;margin-top:4px">📚 Las 6 unidades que entran</h4>
+    <ul class="small" style="margin:6px 0 0;padding-left:18px">
+      <li><b>U0 · Fundamentos</b> (sem 1–2) — números, exponentes, factorización, trigonometría y funciones. <span class="pill amber">🟡</span> <span class="muted">pero la trig es requisito de complejos</span></li>
+      <li><b>U1 · Vectores y espacios vectoriales</b> (sem 3–5) — suma, módulo, punto, cruz, ángulo, área, independencia lineal, bases. <span class="pill red">🔴</span></li>
+      <li><b>U2 · Matrices y sistemas</b> (sem 6–8) — operaciones, determinante, inversa (Gauss-Jordan y adjunta), sistemas y matrices estocásticas. <span class="pill red">🔴</span></li>
+      <li><b>U3 · Sucesiones, series y binomio</b> (sem 9–11) — PA, PG, sumatoria, serie infinita y término k-ésimo. <span class="pill red">🔴</span></li>
+      <li><b>U4 · Polinomios y racionales</b> (sem 12–13) — raíces, teorema del factor, división, asíntotas. <span class="pill red">🔴</span></li>
+      <li><b>U5 · Números complejos</b> (sem 14–15) — módulo, argumento, formas polar/exponencial, Moivre y raíces n-ésimas. <span class="pill red">🔴</span></li>
+    </ul>
+    <p class="small muted" style="margin-top:6px">Prioridades del temario priorizado (en `resumenes/temario-final-algebra.md`), según cuánta evidencia dio el profe: resueltos, propuestos, PPT y apuntes.</p>
+  </div>
+
+  <h2 style="margin-top:26px">Plan de fuego</h2>
+  <p class="small muted">Bloques cortos, en este orden. Si andas corto de tiempo, haz 1, 2 y 3 primero: ahí está la mitad de la nota.</p>
+  <ul class="plan">
+    <li class="planitem"><input type="checkbox" data-plan="b1"><div><b>Bloque 1 · 45 min · Vectores y espacios vectoriales (U1)</b><span>La unidad con más resueltos del profe. Módulo 1.</span></div></li>
+    <li class="planitem"><input type="checkbox" data-plan="b2"><div><b>Bloque 2 · 45 min · Matrices y sistemas (U2)</b><span>Det, inversa, sistemas y estocásticas. Módulo 2.</span></div></li>
+    <li class="planitem"><input type="checkbox" data-plan="b3"><div><b>Bloque 3 · 30 min · Números complejos (U5)</b><span>Lo último que dictó el profe. Módulo 5.</span></div></li>
+    <li class="planitem"><input type="checkbox" data-plan="b4"><div><b>Bloque 4 · 30 min · Polinomios y racionales (U4)</b><span>Raíces, factor, división. Módulo 4.</span></div></li>
+    <li class="planitem"><input type="checkbox" data-plan="b5"><div><b>Bloque 5 · 25 min · Sucesiones, series y binomio (U3)</b><span>Plantillas cortas. Módulo 3.</span></div></li>
+    <li class="planitem"><input type="checkbox" data-plan="b6"><div><b>Bloque 6 · 20 min · Fundamentos y trigonometría (U0)</b><span>Lo que sostiene a complejos. Módulo 0.</span></div></li>
+    <li class="planitem"><input type="checkbox" data-plan="b7"><div><b>Bloque 7 · 30 min · Simulacro</b><span>Problemas mezclados con timer.</span></div></li>
+    <li class="planitem"><input type="checkbox" data-plan="b8"><div><b>Bloque 8 · 15 min · Cierre: formulario y tus errores</b><span>El último vistazo.</span></div></li>
+  </ul>
+
+  <div class="callout why">
+    <b>¿Por qué este orden?</b>
+    Vectores y matrices son las unidades con más evidencia del profe (resueltos paso a paso, propuestos, PPT y apuntes: es lo que más se parece a lo que va a preguntar). Complejos es lo último que se dictó y la unidad con menos teoría, así que conviene verla con tiempo. Fundamentos y trig son herramientas: entran de forma indirecta en todos lados.
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h4>🎯 Cómo se usa esto</h4><p class="small">Cada módulo: idea en una frase → conceptos → receta → ejemplo resuelto que se revela paso a paso → problemas con pistas y corrección automática → autochequeo. Tu progreso queda guardado en el navegador.</p></div>
+    <div class="card"><h4>📝 Cómo se toma apuntes</h4><p class="small">Ten una hoja al lado. Todo problema que falles: anótalo (número y por qué falló: signo, cuadrante, fórmula, interpretación). Ese es tu repaso de las últimas horas antes de la prueba.</p></div>
+  </div>
+</section>
+
+<!-- ============ MÉTODO ============ -->
+<section class="sec" id="metodo">
+  <h2 class="sechead"><span class="modnum">🧠</span> Cómo se piensa un problema de álgebra <span class="meta">10 min · léelo primero</span></h2>
+
+  <div class="card lead-card">
+    <p class="idea">En álgebra no se trata de saber más fórmulas: se trata de <b>reconocer qué objeto matemático tienes delante</b> y elegir su herramienta. El orden hace el resto.</p>
+  </div>
+
+  <div class="card">
+    <ol class="receta">
+      <li><b>Lee y traduce «¿qué objeto es?»</b>: ¿vectores? ¿matriz? ¿sistema de ecuaciones? ¿sucesión? ¿polinomio? ¿complejo? Subraya lo que te dan y lo que piden.</li>
+      <li><b>Escribe lo que sabes</b>: los puntos, la matriz, la ecuación, el término general, la función. Un dibujo chico o una matriz a medio armar desbloquea el resto.</li>
+      <li><b>Elige la herramienta</b> con el árbol de abajo. Di en voz alta: «esto es inversa» o «esto es producto cruz».</li>
+      <li><b>Resuelve ordenado</b>, paso a paso: muestra el reemplazo, las operaciones y el despeje. No saltes al resultado.</li>
+      <li><b>Verifica</b>: sustituye la solución en la ecuación original · multiplica A·A⁻¹ · evalúa P(raíz)=0 · comprueba w<sup>n</sup>=z.</li>
+      <li><b>Revisa el sentido</b>: ¿el ángulo queda en el cuadrante correcto? ¿hay tantas raíces como dice el grado? ¿el número de pandas/pacientes es entero no negativo?</li>
+    </ol>
+  </div>
+
+  <h3>Tabla traductora: lo que dice el enunciado → lo que significa</h3>
+  <div class="card">
+    <table class="qtable">
+      <thead><tr><th>Si el enunciado dice…</th><th>Escribe sin dudar</th></tr></thead>
+      <tbody>
+        <tr><td>«linealmente independiente»</td><td>c₁v₁ + c₂v₂ + … = 0 solo si todos cᵢ = 0 → det ≠ 0 (en ℝ³, 3 vectores)</td></tr>
+        <tr><td>«es una base»</td><td>independientes + generan → n vectores en ℝⁿ con det ≠ 0</td></tr>
+        <tr><td>«es combinación lineal de…»</td><td>resolver c₁v₁ + c₂v₂ = w (o el sistema) → las coordenadas</td></tr>
+        <tr><td>«matriz inversa»</td><td>det ≠ 0 primero; Gauss-Jordan [A|I]→[I|A⁻¹] o A⁻¹ = adj(A)/det(A)</td></tr>
+        <tr><td>«sistema incompatible / sin solución»</td><td>al escalonar queda 0 = k, con k ≠ 0</td></tr>
+        <tr><td>«infinitas soluciones»</td><td>queda una variable libre</td></tr>
+        <tr><td>«a largo plazo» / «límite»</td><td>serie geométrica infinita S∞ = a₁/(1 − r), si |r| &lt; 1</td></tr>
+        <tr><td>«término libre de x»</td><td>el exponente de x vale 0 → despejar k</td></tr>
+        <tr><td>«es raíz» / «P(r) = 0»</td><td>divide P(x) por (x − r) y baja el grado</td></tr>
+        <tr><td>«raíz doble»</td><td>multiplicidad 2 → el factor (x − r)²</td></tr>
+        <tr><td>«asíntota horizontal»</td><td>compara grados del numerador y denominador: cociente de sus coeficientes principales</td></tr>
+        <tr><td>«argumento»</td><td>σ = tan⁻¹(b/a) con cuadrante: a&lt;0 → 180° + tan⁻¹(b/a); a=0 → 90° / 270°</td></tr>
+        <tr><td>«raíces n-ésimas de z»</td><td>|w| = ⁿ√|z|, αₖ = (σ + 360°(k−1))/n, k = 1…n (¡usa k−1!)</td></tr>
+        <tr><td>«hace 2 años» (estocástica)</td><td>aplicar T⁻¹: p(0) = T⁻² · p(2)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>El árbol de las herramientas</h3>
+  <div class="card">
+    <ol class="receta">
+      <li><b>¿Te dan puntos o vectores?</b> → módulo (√suma de cuadrados), vector entre dos puntos (B−A), producto punto (ángulo, perpendicularidad), producto cruz (perpendicular, área = |u×v|/2).</li>
+      <li><b>¿Una matriz cuadrada?</b> → det (¿invertible?); si piden inversa: Gauss-Jordan o adjunta/det; si piden sistema: X = A⁻¹B.</li>
+      <li><b>¿Un sistema de ecuaciones?</b> → Gauss-Jordan a matriz aumentada; lee la solución (o el caso: incompatible / infinitas).</li>
+      <li><b>¿Una sucesión «se duplica», «suma 3 cada vez»?</b> → PG o PA. ¿«a largo plazo»? → S∞. ¿(a+b)ⁿ con n grande o potencias raras? → binomio.</li>
+      <li><b>¿Un polinomio y sus raíces?</b> → evalúa P(r)=0 (teorema del factor) → divide → baja el grado → repite. Si aparece x⁴, cambia u = x².</li>
+      <li><b>¿Un complejo?</b> → módulo y argumento (cuadrante!) → forma exponencial → Moivre para potencias y raíces.</li>
+    </ol>
+  </div>
+
+  <div class="callout trap">
+    <b>Trampas que el profe marcó en sus guías</b>
+    El argumento con a&lt;0 se calcula <b>180° + tan⁻¹(b/a)</b> (y si a=0: 90° o 270°). En las raíces n-ésimas se usa <b>k−1</b>, no k. Las matrices <b>no conmutan</b>: AX = B se resuelve X = A⁻¹B (multiplicar por la izquierda). Antes de invertir: det ≠ 0. Y al dividir por un factor no olvides la raíz que ya tenías.
+  </div>
+
+  <h3>Entrenador del primer paso</h3>
+  <p class="small muted">Sin calcular: solo decide <b>qué herramienta</b> usarías. Es lo que más tiempo te ahorra en la prueba.</p>
+
+  <div class="quiz" data-id="qfp1" data-answer="1">
+    <p class="qtext">Te dan tres puntos A, B, C y piden el <b>área del triángulo</b>.</p>
+    <button class="opt">Fórmula de Herón con las distancias.</button>
+    <button class="opt">Producto cruz: área = |AB × AC| / 2.</button>
+    <button class="opt">Producto punto: AB · AC.</button>
+    <p class="explain">El módulo del producto cruz mide el área del paralelogramo; el triángulo es la mitad. Es la receta de las guías del profe.</p>
+  </div>
+  <div class="quiz" data-id="qfp2" data-answer="2">
+    <p class="qtext">Una matriz A es de 3×3 y te piden <b>resolver AX = B</b> con B conocido.</p>
+    <button class="opt">X = B·A⁻¹.</button>
+    <button class="opt">Sumar las ecuaciones y despejar.</button>
+    <button class="opt">X = A⁻¹B (por la izquierda; o Gauss-Jordan con [A|B]).</button>
+    <p class="explain">El producto no es conmutativo. Para «pasar» A al otro lado se multiplica por A⁻¹ por la izquierda: X = A⁻¹B.</p>
+  </div>
+  <div class="quiz" data-id="qfp3" data-answer="0">
+    <p class="qtext">Un polinomio de grado 5 tiene la raíz x = 2. ¿Qué haces primero?</p>
+    <button class="opt">Dividir P(x) por (x − 2) y seguir con el cuociente de grado 4.</button>
+    <button class="opt">Reemplazar x = 0.</button>
+    <button class="opt">Calcular la derivada.</button>
+    <p class="explain">Teorema del factor: si P(2)=0, entonces (x−2) divide a P. Ese es el método con el que el profe resolvió los polinomios de grado 6 y 8.</p>
+  </div>
+  <div class="quiz" data-id="qfp4" data-answer="1">
+    <p class="qtext">Piden todas las <b>raíces cúbicas</b> de z = 8i.</p>
+    <button class="opt">Una sola: la raíz cúbica real de 8i.</button>
+    <button class="opt">Tres raíces con módulo ∛|z| y argumentos (σ + 360°(k−1))/3, k = 1,2,3.</button>
+    <button class="opt">Dos raíces: la positiva y la negativa.</button>
+    <p class="explain">Un número complejo no nulo tiene n raíces n-ésimas, repartidas uniformemente en un círculo. Fórmula de [R] S14-15.</p>
+  </div>
+  <div class="quiz" data-id="qfp5" data-answer="2">
+    <p class="qtext">«Una población crece el 5 % cada año». ¿Qué modelo?</p>
+    <button class="opt">Progresión aritmética, diferencia 5.</button>
+    <button class="opt">Progresión geométrica de razón 1,05.</button>
+    <button class="opt">Serie infinita.</button>
+    <p class="explain">«Crece un porcentaje» = multiplicar por 1,05 → PG con c = 1,05: aₙ = a₁·(1,05)ⁿ⁻¹.</p>
+  </div>
+  <div class="quiz" data-id="qfp6" data-answer="1">
+    <p class="qtext">Te piden el <b>argumento</b> de z = −2 + 3i.</p>
+    <button class="opt">arctan(3/−2) ≈ −56,3°.</button>
+    <button class="opt">180° + arctan(3/−2) ≈ 123,7° (está en el II cuadrante).</button>
+    <button class="opt">90°.</button>
+    <p class="explain">Con a &lt; 0 el complejo va en II o III cuadrante y el argumento se calcula 180° + tan⁻¹(b/a). La calculadora sola te da −56,3°, que es de otro cuadrante.</p>
+  </div>
+
+  <div class="callout why">
+    <b>Y si te quedas en blanco en la prueba…</b>
+    Escribe lo que sabes: los datos, la matriz, la fórmula que los relaciona. Media hoja con datos ordenados suele desbloquear el siguiente paso. El profe revisa desarrollo: avanza aunque no llegues al final.
+  </div>
+</section>
+
+<!-- ============ UNIDAD 0 · FUNDAMENTOS ============ -->
+<section class="sec" id="u0">
+  <h2 class="sechead"><span class="modnum">0</span> Fundamentos: números, exponentes y trigonometría <span class="pill amber">🟡</span><span class="meta">sem 1–2 · ~20 min</span></h2>
+
+  <div class="card lead-card">
+    <p class="idea">Nada de esto es difícil, y todo se usa después: los exponentes en las potencias, la factorización en las raíces de polinomios y la trigonometría en el argumento de los complejos.</p>
+    <p class="small muted">La trigonometría (0.2) es la herramienta encubierta de la unidad 5: si no sabes elegir el cuadrante, los complejos se caen.</p>
+  </div>
+
+  <h3>Conceptos clave</h3>
+  <div class="grid2">
+    <div class="card concept">
+      <h4>Exponentes y raíces</h4>
+      <p class="simple">Las mismas reglas, con exponentes negativos o fraccionarios.</p>
+      <div class="formula">a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup> · a<sup>−n</sup> = 1/a<sup>n</sup> · (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup> · ⁿ√(aⁿ) = a</div>
+    </div>
+    <div class="card concept">
+      <h4>Factorización y cuadrática</h4>
+      <p class="simple">Para «desarmar» polinomios y resolver ecuaciones de segundo grado.</p>
+      <div class="formula">x²−a² = (x−a)(x+a) · x = (−b ± √(b²−4ac)) / 2a</div>
+    </div>
+    <div class="card concept">
+      <h4>Trigonometría <span class="tag">lo que vuelve en complejos</span></h4>
+      <p class="simple">En un triángulo rectángulo: cateto opuesto / adyacente / hipotenusa.</p>
+      <div class="formula">sen θ = op/hip · cos θ = ady/hip · tan θ = op/ady · sen²θ + cos²θ = 1</div>
+      <p class="small muted">θ = tan⁻¹(b/a) para el argumento de un complejo.</p>
+    </div>
+    <div class="card concept">
+      <h4>Cuadrantes y signos <span class="tag">la trampa</span></h4>
+      <p class="simple">La calculadora te da un solo ángulo. Tú sabes en qué cuadrante está.</p>
+      <p class="small">I: todo + · II: sen + · III: tan + · IV: cos +.<br>Referencia → II: 180°−θ₀; III: 180°+θ₀; IV: 360°−θ₀.</p>
+    </div>
+    <div class="card concept">
+      <h4>Radianes y grados</h4>
+      <p class="simple">180° = π rad. Convierte con regla de tres; revisa la calculadora en la unidad correcta.</p>
+      <div class="formula">30° = π/6 · 45° = π/4 · 60° = π/3 · 90° = π/2</div>
+    </div>
+    <div class="card concept">
+      <h4>Funciones: composición y gráficas</h4>
+      <p class="simple">f(g(x)) es aplicar g y después f; la gráfica se traslada si cambias dentro o fuera de la función.</p>
+      <p class="small muted">f(x−3): 3 a la derecha · f(x)−2: 2 abajo.</p>
+    </div>
+  </div>
+
+  <h3>Ejemplo resuelto · cos θ = −1/2, todos los ángulos en [0°, 360°)</h3>
+  <div class="think"><span class="t">🧠 Cómo lo pienso antes de calcular</span><ul>
+    <li>El coseno es <b>negativo</b> → el ángulo está en el II o en el III cuadrante.</li>
+    <li>Primero ignoro el signo y busco la referencia: ¿qué ángulo tiene cos = 1/2? → 60°.</li>
+    <li>Luego llevo 60° a cada cuadrante posibles.</li></ul></div>
+  <div class="steps">
+    <div class="hdr">🧮 Paso a paso</div>
+    <div class="step"><div class="no"></div><div class="body"><p>Ángulo de referencia: cos θ₀ = 1/2 → θ₀ = 60°.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>En el II cuadrante: θ = 180° − 60° = <b>120°</b>.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>En el III cuadrante: θ = 180° + 60° = <b>240°</b>.</p></div></div>
+    <div class="step answer"><div class="no"></div><div class="body"><p>Soluciones: θ = 120° y θ = 240°. Verificación: cos 120° = −1/2 y cos 240° = −1/2. ✓</p></div></div>
+  </div>
+
+  <h3>Ahora te toca a ti</h3>
+
+  <div class="problem" id="p-f1" data-id="f1" data-principle="fundamentos" data-answer="2" data-tol="0.01" data-unit="(exponente de x)">
+    <div class="phead"><span class="pid">F1 · exponentes</span></div>
+    <p class="stmt">Simplifica (x⁶ · x⁻²) / x². ¿A qué exponente queda x?</p>
+    <div class="hint">Aplica a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup> en el numerador.</div>
+    <div class="hint">Arriba queda x⁴; después resta el exponente del denominador.</div>
+    <div class="solution"><p>x⁶ · x⁻² = x⁴; x⁴ / x² = <b>x²</b>. Exponente: <b>2</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-f2" data-id="f2" data-principle="fundamentos" data-answer="3" data-tol="0.01" data-unit="">
+    <div class="phead"><span class="pid">F2 · raíz</span></div>
+    <p class="stmt">Resuelve √(x + 1) = 2.</p>
+    <div class="hint">Eleva ambos lados al cuadrado: x + 1 = 4.</div>
+    <div class="solution"><p>x = <b>3</b>. Comprobación: √(3+1) = 2 ✓.</p></div>
+  </div>
+
+  <div class="problem" id="p-f3" data-id="f3" data-principle="fundamentos" data-answer="5" data-tol="0.02" data-unit="(suma)">
+    <div class="phead"><span class="pid">F3 · cuadrática</span></div>
+    <p class="stmt">Resuelve x² − 5x + 6 = 0. ¿Cuánto suman sus soluciones?</p>
+    <div class="hint">Factoriza: busca dos números que multiplicados den 6 y sumados den 5.</div>
+    <div class="hint">(x − 2)(x − 3) = 0.</div>
+    <div class="solution"><p>Soluciones x = 2 y x = 3; la suma es <b>5</b> (en general, la suma de raíces de x² + bx + c es −b).</p></div>
+  </div>
+
+  <div class="problem" id="p-f4" data-id="f4" data-principle="trig" data-answer="-0.5" data-tol="0.01" data-unit="">
+    <div class="phead"><span class="pid">F4 · valores notables</span></div>
+    <p class="stmt">Calcula cos 120°.</p>
+    <div class="hint">120° está en el II cuadrante; el ángulo de referencia es 60°.</div>
+    <div class="hint">En el II cuadrante el coseno es negativo: cos 120° = −cos 60°.</div>
+    <div class="solution"><p>cos 60° = 1/2 → cos 120° = <b>−0,5</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-f5" data-id="f5" data-principle="trig" data-answer="210" data-tol="1" data-unit="°">
+    <div class="phead"><span class="pid">F5 · cuadrantes</span></div>
+    <p class="stmt">Si sen θ = −1/2 y θ está en el III cuadrante, ¿cuánto vale θ (en grados)?</p>
+    <div class="hint">Referencia: sen 30° = 1/2. En el III cuadrante, θ = 180° + θ₀.</div>
+    <div class="solution"><p>θ = 180° + 30° = <b>210°</b>. Comprobación: sen 210° = −1/2 ✓.</p></div>
+  </div>
+
+  <h3>Autochequeo rápido</h3>
+  <div class="quiz" data-id="qz1" data-answer="2">
+    <p class="qtext">¿Cuál es la identidad trigonométrica fundamental?</p>
+    <button class="opt">sen θ + cos θ = 1</button>
+    <button class="opt">tan θ = sen θ · cos θ</button>
+    <button class="opt">sen²θ + cos²θ = 1</button>
+    <p class="explain">Sale del teorema de Pitágoras en el triángulo rectángulo (cateto opuesto² + adyacente² = hipotenusa²), dividiendo por hipotenusa².</p>
+  </div>
+  <div class="quiz" data-id="qz2" data-answer="1">
+    <p class="qtext">Si cos θ = −1/2, ¿en qué cuadrantes puede estar θ?</p>
+    <button class="opt">I y IV</button>
+    <button class="opt">II y III</button>
+    <button class="opt">Solo III</button>
+    <p class="explain">El coseno es negativo en II y III (x&lt;0). El signo del coseno es el signo de la coordenada x.</p>
+  </div>
+
+  <details class="src">
+    <summary>Fuentes de este módulo</summary>
+    <ul>
+      <li>Programa oficial, semanas 1–2 (unidades 0.1 y 0.2).</li>
+      <li>PPT microclases 0.1 y 0.2 · Apunte 1 · Guía de propuestos semana 1–2.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ UNIDAD 1 · VECTORES ============ -->
+<section class="sec" id="u1">
+  <h2 class="sechead"><span class="modnum">1</span> Vectores y espacios vectoriales <span class="pill red">🔴</span><span class="meta">sem 3–5 · ~45 min</span></h2>
+
+  <div class="card lead-card">
+    <p class="idea">Un vector tiene módulo y dirección. Con producto punto mides ángulos; con producto cruz, áreas y perpendicularidad; con independencia lineal decides si algo es base.</p>
+    <p class="small muted">La unidad con MÁS evidencia del profe: 3 microclases, apunte completo, 8 ejercicios resueltos paso a paso y 7 propuestos de independencia. Es también la puerta a matrices.</p>
+  </div>
+
+  <h3>Conceptos clave</h3>
+  <div class="grid2">
+    <div class="card concept">
+      <h4>Vector entre dos puntos</h4>
+      <p class="simple">Del punto inicial al final.</p>
+      <div class="formula">AB = B − A</div>
+      <p class="small muted">BA = −AB. El profe lo recalca en los resueltos.</p>
+    </div>
+    <div class="card concept">
+      <h4>Módulo y unitario</h4>
+      <p class="simple">El largo del vector.</p>
+      <div class="formula">|v| = √(v<sub>x</sub>² + v<sub>y</sub>² + v<sub>z</sub>²) · û = v/|v|</div>
+    </div>
+    <div class="card concept">
+      <h4>Producto punto <span class="tag">da un número</span></h4>
+      <p class="simple">Mide cuánto se parecen dos vectores: positivo, cero (perpendiculares) o negativo.</p>
+      <div class="formula">v·w = v<sub>x</sub>w<sub>x</sub> + v<sub>y</sub>w<sub>y</sub> + v<sub>z</sub>w<sub>z</sub></div>
+      <div class="formula">cos θ = (v·w)/(|v|·|w|)</div>
+    </div>
+    <div class="card concept">
+      <h4>Producto cruz <span class="tag">da un vector</span></h4>
+      <p class="simple">Perpendicular a los dos; su módulo es el área del paralelogramo.</p>
+      <div class="formula">u = v × w :<br>u<sub>x</sub> = v<sub>y</sub>w<sub>z</sub> − v<sub>z</sub>w<sub>y</sub><br>u<sub>y</sub> = v<sub>z</sub>w<sub>x</sub> − v<sub>x</sub>w<sub>z</sub><br>u<sub>z</sub> = v<sub>x</sub>w<sub>y</sub> − v<sub>y</sub>w<sub>x</sub></div>
+      <p class="small muted">Área del triángulo = |v×w|/2. Anticonmutativo: v×w = −w×v.</p>
+    </div>
+    <div class="card concept">
+      <h4>Independencia lineal y base</h4>
+      <p class="simple">Vectores independientes = ninguno es combinación de los otros.</p>
+      <p class="small">c₁v₁ + c₂v₂ + … = 0 solo si todos cᵢ = 0.<br>En ℝ³: 3 vectores son base ⇔ det(v₁,v₂,v₃) ≠ 0.</p>
+    </div>
+    <div class="card concept">
+      <h4>Coordenadas en una base</h4>
+      <p class="simple">Escribir un vector como combinación de los de la base.</p>
+      <div class="formula">v = c₁e₁ + c₂e₂ → resolver el sistema</div>
+    </div>
+  </div>
+
+  <h3>La receta de Bond</h3>
+  <div class="card">
+    <ol class="receta">
+      <li><b>Vectores entre puntos</b>: siempre «final − inicial». Revisa los signos.</li>
+      <li><b>Módulo</b>: suma los cuadrados y saca raíz (no te olvides del cuadrado).</li>
+      <li><b>Ángulo</b>: cos θ = (v·w)/(|v||w|) → θ = cos⁻¹(...). Con la calculadora en grados.</li>
+      <li><b>Área</b>: calcula el cruz con el determinante (i, j, k) y divide su módulo por 2.</li>
+      <li><b>Independencia</b>: arma la matriz con los vectores como columnas y calcula el determinante. Si es ≠ 0, son independientes (en ℝ³); si es 0, hay una combinación.</li>
+      <li><b>Coordenadas</b>: plantea c₁e₁ + c₂e₂ = v → 2 ecuaciones, 2 incógnitas.</li>
+    </ol>
+  </div>
+
+  <div class="callout trap">
+    <b>Trampas</b>
+    <b>AB = B − A</b>, no A − B. El módulo siempre es positivo. El producto punto da un número (escalar) — el cruz da un vector. Y para el área no olvides dividir por 2: el cruz da el paralelogramo.
+  </div>
+
+  <h3>Ejemplo resuelto · El triángulo del profe</h3>
+  <p class="small muted">De la guía de resueltos semana 3–4 (ejercicios 1–8). A(3, 4, 1), B(6, −2, −1), C(−1, 5, 4).</p>
+  <div class="think"><span class="t">🧠 Cómo lo pienso antes de calcular</span><ul>
+    <li>Primero los vectores desde el mismo origen: AB = B−A y AC = C−A.</li>
+    <li>Módulo → distancia. Punto → ángulo. Cruz → área.</li>
+    <li>Todo con aritmética cuidada: un signo cambia todo el resultado.</li></ul></div>
+  <div class="steps">
+    <div class="hdr">🧮 La cadena completa</div>
+    <div class="step"><div class="no"></div><div class="body"><p>AB = B − A = (6−3, −2−4, −1−1) = <b>(3, −6, −2)</b>; &nbsp; AC = C − A = (−1−3, 5−4, 4−1) = <b>(−4, 1, 3)</b>.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>|AB| = √(3² + (−6)² + (−2)²) = √(9+36+4) = √49 = <b>7</b>.<br>|AC| = √(16+1+9) = √26 ≈ <b>5,10</b>.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>AB·AC = 3(−4) + (−6)(1) + (−2)(3) = −12 − 6 − 6 = <b>−24</b>. Negativo → el ángulo en A es obtuso.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>Ángulo: cos θ = −24 / (7 · 5,10) ≈ −0,672 → θ = cos⁻¹(−0,672) ≈ <b>132,2°</b>.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>Cruz: AB × AC = ((−6)(3) − (−2)(1), (−2)(−4) − 3·3, 3·1 − (−6)(−4)) = <b>(−16, −1, −21)</b>.</p></div></div>
+    <div class="step answer"><div class="no"></div><div class="body"><p>|(−16,−1,−21)| = √(256+1+441) = √698 ≈ 26,42 → Área = 26,42/2 ≈ <b>13,2</b>.</p></div></div>
+  </div>
+
+  <h3>Ahora te toca a ti</h3>
+
+  <div class="problem" id="p-v1" data-id="v1" data-principle="vectores" data-answer="7" data-tol="0.1" data-unit="">
+    <div class="phead"><span class="pid">V1 · módulo (resueltos 3–4, ej. 3)</span></div>
+    <p class="stmt">Con A(3, 4, 1) y B(6, −2, −1): ¿cuál es el módulo del vector AB?</p>
+    <div class="hint">Primero AB = B − A.</div>
+    <div class="hint">AB = (3, −6, −2) → |AB| = √(9+36+4).</div>
+    <div class="solution"><p>√49 = <b>7</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-v2" data-id="v2" data-principle="vectores" data-answer="-24" data-tol="0.2" data-unit="">
+    <div class="phead"><span class="pid">V2 · producto punto (resueltos 3–4, ej. 5)</span></div>
+    <p class="stmt">Para el mismo triángulo (A(3,4,1), B(6,−2,−1), C(−1,5,4)), calcula AB · AC.</p>
+    <div class="hint">AB = (3, −6, −2); AC = (−4, 1, 3).</div>
+    <div class="hint">Multiplica componente a componente y suma: 3(−4) + (−6)(1) + (−2)(3).</div>
+    <div class="solution"><p>−12 − 6 − 6 = <b>−24</b> (negativo: ángulo obtuso en A).</p></div>
+  </div>
+
+  <div class="problem" id="p-v3" data-id="v3" data-principle="vectores" data-answer="13.2" data-tol="0.4" data-unit="">
+    <div class="phead"><span class="pid">V3 · área (resueltos 3–4, ej. 7–8)</span></div>
+    <p class="stmt">Calcula el área del triángulo ABC del problema anterior (usa el módulo del producto cruz).</p>
+    <div class="hint">AB × AC = (−16, −1, −21).</div>
+    <div class="hint">Área = |AB×AC| / 2 = √(256 + 1 + 441) / 2.</div>
+    <div class="solution"><p>√698 / 2 ≈ 26,42 / 2 ≈ <b>13,2</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-v4" data-id="v4" data-principle="vectores" data-answer="6" data-tol="0.02" data-unit="α">
+    <div class="phead"><span class="pid">V4 · independencia lineal (propuestos S5, ej. 7)</span></div>
+    <p class="stmt">¿Para qué valor de α son linealmente dependientes los vectores (1, 2, 3) y (2, 4, α)?</p>
+    <div class="hint">Dependientes = uno es múltiplo del otro.</div>
+    <div class="hint">(2, 4, α) = 2·(1, 2, 3) → ¿cuánto vale α?</div>
+    <div class="solution"><p>α = <b>6</b> (el segundo es el doble del primero).</p></div>
+  </div>
+
+  <div class="problem" id="p-v5" data-id="v5" data-principle="vectores" data-answer="3" data-tol="0.02" data-unit="c₁">
+    <div class="phead"><span class="pid">V5 · coordenadas en una base</span></div>
+    <p class="stmt">Escribe v = (4, 2) en la base {(1, 1), (1, −1)}: v = c₁(1,1) + c₂(1,−1). ¿Cuánto vale c₁?</p>
+    <div class="hint">Plantea el sistema: c₁ + c₂ = 4 ; c₁ − c₂ = 2.</div>
+    <div class="hint">Suma las dos ecuaciones: 2c₁ = 6.</div>
+    <div class="solution"><p>c₁ = <b>3</b> (y c₂ = 1). Comprobación: 3(1,1) + 1(1,−1) = (4,2) ✓.</p></div>
+  </div>
+
+  <h3>Autochequeo rápido</h3>
+  <div class="quiz" data-id="qz3" data-answer="1">
+    <p class="qtext">Si u·v = 0 (y u, v ≠ 0), ¿qué se cumple?</p>
+    <button class="opt">Son paralelos.</button>
+    <button class="opt">Son perpendiculares.</button>
+    <button class="opt">Tienen el mismo módulo.</button>
+    <p class="explain">u·v = |u||v|cos θ. Si es 0, cos θ = 0 → θ = 90°: perpendiculares.</p>
+  </div>
+  <div class="quiz" data-id="qz4" data-answer="2">
+    <p class="qtext">¿Qué entrega el módulo del producto cruz u × v?</p>
+    <button class="opt">El ángulo entre u y v.</button>
+    <button class="opt">La proyección de u sobre v.</button>
+    <button class="opt">El área del paralelogramo que forman u y v.</button>
+    <p class="explain">|u×v| = |u||v| sen θ = base × altura = área del paralelogramo. El triángulo es la mitad.</p>
+  </div>
+  <div class="quiz" data-id="qz5" data-answer="0">
+    <p class="qtext">Tres vectores en ℝ³ forman una base si…</p>
+    <button class="opt">El determinante de la matriz con esos vectores como columnas es distinto de cero.</button>
+    <button class="opt">Sumados dan cero.</button>
+    <button class="opt">Tienen todos el mismo módulo.</button>
+    <p class="explain">det ≠ 0 ⇔ columnas linealmente independientes ⇔ generan ℝ³. Ese es el criterio del PPT y de los propuestos S5.</p>
+  </div>
+
+  <details class="src">
+    <summary>Fuentes de este módulo</summary>
+    <ul>
+      <li>PPT microclases 1.1, 1.2, 1.3 · Apunte 2 (incluye espacios vectoriales).</li>
+      <li>Guía de resueltos semana 3–4 (ej. 1–8: triángulo A(3,4,1), B(6,−2,−1), C(−1,5,4)).</li>
+      <li>Guía de propuestos semana 5 (independencia lineal, combinación lineal, «hallar α»).</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ UNIDAD 2 · MATRICES ============ -->
+<section class="sec" id="u2">
+  <h2 class="sechead"><span class="modnum">2</span> Matrices, inversa y sistemas <span class="pill red">🔴</span><span class="meta">sem 6–8 · ~45 min</span></h2>
+
+  <div class="card lead-card">
+    <p class="idea">Una matriz es una tabla que multiplica vectores. Invertirla es «dividir»; con eso resuelves sistemas, y con sistemas resuelves modelos que se repiten (estocásticas).</p>
+    <p class="small muted">El núcleo del curso: PPT 2.1–2.3 + Apunte 3 (el apunte más denso) + guía de propuestos S6-8. El profe repite la misma cadena «det → adjunta → inversa» tres veces en la guía: es lo que espera.</p>
+  </div>
+
+  <h3>Conceptos clave</h3>
+  <div class="grid2">
+    <div class="card concept">
+      <h4>Producto de matrices</h4>
+      <p class="simple">Fila por columna. <b>No conmutan</b>.</p>
+      <div class="formula">(AB)<sub>ij</sub> = Σ<sub>k</sub> A<sub>ik</sub>·B<sub>kj</sub></div>
+      <p class="small muted">AB ≠ BA. A(A⁻¹)=I, pero el orden importa.</p>
+    </div>
+    <div class="card concept">
+      <h4>Determinante</h4>
+      <p class="simple">Un número que dice si la matriz se puede invertir.</p>
+      <div class="formula">det[[a,b],[c,d]] = ad − bc</div>
+      <p class="small muted">3×3: Sarrus o cofactores. det(AB) = det A · det B. <b>det ≠ 0 → invertible</b>.</p>
+    </div>
+    <div class="card concept">
+      <h4>Matriz inversa</h4>
+      <p class="simple">La que «deshace» a A: A·A⁻¹ = I.</p>
+      <div class="formula">A⁻¹ = (1/det A) · adj(A)</div>
+      <p class="small muted">adj(A) = transpuesta de la matriz de cofactores C<sub>ij</sub> = (−1)<sup>i+j</sup>M<sub>ij</sub>.<br>2×2 al toque: [[a,b],[c,d]]⁻¹ = 1/(ad−bc)·[[d,−b],[−c,a]].<br>También: Gauss-Jordan [A|I] → [I|A⁻¹].</p>
+    </div>
+    <div class="card concept">
+      <h4>Sistemas AX = B</h4>
+      <p class="simple">Resolver = despejar X.</p>
+      <div class="formula">X = A⁻¹B &nbsp;(por la izquierda)</div>
+      <p class="small muted">O Gauss-Jordan sobre la matriz aumentada [A|B]. Casos: única solución · infinitas (variable libre) · incompatible (0 = k).</p>
+    </div>
+    <div class="card concept">
+      <h4>Matriz estocástica</h4>
+      <p class="simple">Modela poblaciones que cambian con porcentajes fijos.</p>
+      <div class="formula">p(t+1) = T · p(t) → p(t) = T<sup>t</sup> · p(0)</div>
+      <p class="small muted">Cada columna de T suma 1. «Hace t años» → multiplicar por T<sup>−1</sup>.</p>
+    </div>
+    <div class="card concept">
+      <h4>Identidad y nula</h4>
+      <p class="simple">La matriz I es el «1» de las matrices; la nula, el «0».</p>
+      <p class="small muted">A·I = A; A·0 = 0.</p>
+    </div>
+  </div>
+
+  <h3>La receta de Bond</h3>
+  <div class="card">
+    <ol class="receta">
+      <li><b>Para invertir:</b> calcula det A. Si es 0, no hay inversa (¡dilo y para). Si no: cofactores → transpón → divide por det.</li>
+      <li><b>Para resolver AX = B:</b> o inviertes A y multiplicas por la izquierda, o escribes [A|B] y haces Gauss-Jordan.</li>
+      <li><b>Para un sistema cualquiera:</b> Gauss-Jordan: pivote, elimina arriba y abajo, lee la solución.</li>
+      <li><b>Para estocásticas:</b> identifica T (columnas que suman 1) → p(1) = T·p(0); p(t) = T<sup>t</sup>·p(0); hacia atrás = T<sup>−1</sup>.</li>
+      <li><b>Verifica:</b> A·A⁻¹ = I, o reemplaza la solución en el sistema.</li>
+    </ol>
+  </div>
+
+  <div class="callout trap">
+    <b>Trampas</b>
+    Multiplicar <b>por la izquierda</b>: X = A⁻¹B, no B A⁻¹. El signo (−1)<sup>i+j</sup> de los cofactores (si se te olvida, la adjunta sale mal). En un sistema: una fila de ceros con un número distinto de 0 = <b>incompatible</b>, no «sin datos»; una variable libre = <b>infinitas</b> soluciones.
+  </div>
+
+  <h3>Ejemplo resuelto · Inversa por adjunta (3×3)</h3>
+  <p class="small muted">Es la matriz de la Tarea 2–3, con la cadena que el profe pide en los propuestos S6-8.</p>
+  <div class="think"><span class="t">🧠 Cómo lo pienso antes de calcular</span><ul>
+    <li>Primero det: si fuera 0, se acabó.</li>
+    <li>Después cofactores (signo (−1)<sup>i+j</sup>) → matriz C.</li>
+    <li>Transpongo C → adj; divido por det.</li>
+    <li>Compruebo multiplicando A·A⁻¹ = I.</li></ul></div>
+  <div class="steps">
+    <div class="hdr">🧮 Inversa de M = [[2,1,1],[2,1,2],[1,2,0]]</div>
+    <div class="step"><div class="no"></div><div class="body"><p>det M = 2(1·0−2·2) − 1(2·0−2·1) + 1(2·2−1·1) = −8 + 2 + 3 = <b>−3 ≠ 0</b> → hay inversa.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>Matriz de cofactores: C = [[−4, 2, 3], [2, −1, −3], [1, −2, 0]].</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>adj(M) = Cᵀ = [[−4, 2, 1], [2, −1, −2], [3, −3, 0]].</p></div></div>
+    <div class="step answer"><div class="no"></div><div class="body"><p>M⁻¹ = (1/−3)·adj(M) = [[4/3, −2/3, −1/3], [−2/3, 1/3, 2/3], [−1, 1, 0]].</p></div></div>
+    <div class="step answer"><div class="no"></div><div class="body"><p>Comprobación: M·M⁻¹ = I ✓. (Por ejemplo, fila 1 · col 1: 2·4/3 + 1·(−2/3) + 1·(−1) = 8/3 − 2/3 − 1 = 1.)</p></div></div>
+  </div>
+
+  <h3>Ejemplo resuelto · Sistema por inversa</h3>
+  <p class="small muted">A = [[1,2],[3,4]], B = (5,6)ᵀ. Resolver A X = B.</p>
+  <div class="steps">
+    <div class="hdr">🧮 X = A⁻¹ B</div>
+    <div class="step"><div class="no"></div><div class="body"><p>det A = 1·4 − 2·3 = <b>−2</b>. A⁻¹ = (1/−2)·[[4,−2],[−3,1]] = [[−2, 1], [3/2, −1/2]].</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>X = A⁻¹·B = [[−2,1],[3/2,−1/2]]·(5,6)ᵀ = (−10+6, 7,5−3)ᵀ = <b>(−4, 4,5)ᵀ</b>.</p></div></div>
+    <div class="step answer"><div class="no"></div><div class="body"><p>Comprobación: 1(−4)+2(4,5)=5 ✓ y 3(−4)+4(4,5)=6 ✓.</p></div></div>
+  </div>
+
+  <h3>Ahora te toca a ti</h3>
+
+  <div class="problem" id="p-m1" data-id="m1" data-principle="matrices" data-answer="10" data-tol="0.01" data-unit="">
+    <div class="phead"><span class="pid">M1 · determinante 2×2</span></div>
+    <p class="stmt">Calcula el determinante de [[3, 2], [1, 4]].</p>
+    <div class="hint">det = a·d − b·c.</div>
+    <div class="solution"><p>3·4 − 2·1 = <b>10</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-m2" data-id="m2" data-principle="matrices" data-answer="-2" data-tol="0.01" data-unit="">
+    <div class="phead"><span class="pid">M2 · inversa 2×2</span></div>
+    <p class="stmt">Para A = [[1, 2], [3, 4]]: ¿cuál es el elemento de la fila 1, columna 1 de A⁻¹?</p>
+    <div class="hint">A⁻¹ = 1/(ad−bc)·[[d, −b], [−c, a]]. El det es −2.</div>
+    <div class="hint">La primera entrada es d/det = 4/(−2).</div>
+    <div class="solution"><p>4/(−2) = <b>−2</b>. (A⁻¹ = [[−2,1],[3/2,−1/2]].)</p></div>
+  </div>
+
+  <div class="problem" id="p-m3" data-id="m3" data-principle="matrices" data-answer="3" data-tol="0.05" data-unit="">
+    <div class="phead"><span class="pid">M3 · sistema 3×3 (propuestos S6-8, ej. 3)</span></div>
+    <p class="stmt">Resuelve el sistema: x + y + z = 6 ; x − y + z = 2 ; x + y − z = 4. ¿Cuánto vale x?</p>
+    <div class="hint">Resta la 2ª de la 1ª: 2y = 4 → y = 2.</div>
+    <div class="hint">Con y = 2: x + z = 4 y x − z = 2.</div>
+    <div class="solution"><p>x = <b>3</b>, y = 2, z = 1. (3+2+1=6 ✓; 3−2+1=2 ✓; 3+2−1=4 ✓.)</p></div>
+  </div>
+
+  <div class="problem" id="p-m4" data-id="m4" data-principle="matrices" data-answer="92.5" data-tol="0.4" data-unit="(A₂)">
+    <div class="phead"><span class="pid">M4 · matriz estocástica (propuestos S6-8, ej. 4)</span></div>
+    <p class="stmt">Cada semana, el 80 % de A se queda en A y el 20 % va a B; el 70 % de B se queda en B y el 30 % va a A. Con p(0) = (100, 50): ¿cuánto hay en A en la semana 2?</p>
+    <div class="hint">La matriz de transición es T = [[0,8, 0,3], [0,2, 0,7]] (columnas: desde dónde).</div>
+    <div class="hint">p(1) = T·p(0) = (95, 55). Luego p(2) = T·p(1).</div>
+    <div class="hint">A₂ = 0,8·95 + 0,3·55.</div>
+    <div class="solution"><p>A₂ = 76 + 16,5 = <b>92,5</b> (y B₂ = 57,5).</p></div>
+  </div>
+
+  <div class="problem" id="p-m5" data-id="m5" data-principle="matrices" data-answer="100" data-tol="0.5" data-unit="(A₀)">
+    <div class="phead"><span class="pid">M5 · hacia atrás con T⁻¹ (propuestos S6-8, ej. 4c)</span></div>
+    <p class="stmt">Con la misma T, si en la semana 1 hay (95, 55), ¿cuánto había en A en la semana 0?</p>
+    <div class="hint">T⁻¹ = (1/0,5)·[[0,7, −0,3], [−0,2, 0,8]] = [[1,4, −0,6], [−0,4, 1,6]].</div>
+    <div class="hint">A₀ = 1,4·95 − 0,6·55.</div>
+    <div class="solution"><p>A₀ = 133 − 33 = <b>100</b> (y B₀ = 50). Vuelve al inicio ✓.</p></div>
+  </div>
+
+  <div class="problem" id="p-m6" data-id="m6" data-principle="matrices" data-answer="-61" data-tol="0.2" data-unit="">
+    <div class="phead"><span class="pid">M6 · determinante 3×3</span></div>
+    <p class="stmt">Calcula el determinante de [[2, 1, 3], [0, 4, −1], [5, 2, 0]].</p>
+    <div class="hint">Expande por la primera fila o usa Sarrus.</div>
+    <div class="hint">2·(4·0 − (−1)·2) − 1·(0·0 − (−1)·5) + 3·(0·2 − 4·5).</div>
+    <div class="solution"><p>2·2 − 1·5 + 3·(−20) = 4 − 5 − 60 = <b>−61</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-m7" data-id="m7" data-principle="matrices" data-answer="1.3333" data-tol="0.03" data-unit="">
+    <div class="phead"><span class="pid">M7 · inversa 3×3 (Tarea 2–3, P1)</span></div>
+    <p class="stmt">Para M = [[2,1,1],[2,1,2],[1,2,0]], ¿cuál es el elemento (1,1) de M⁻¹?</p>
+    <div class="hint">M⁻¹ = (1/det)·adj(M), con det = −3.</div>
+    <div class="hint">El cofactor C₁₁ = −4; en la adjunta (transpuesta) queda en la posición (1,1).</div>
+    <div class="solution"><p>−4 / (−3) = 4/3 ≈ <b>1,33</b>.</p></div>
+  </div>
+
+  <h3>Autochequeo rápido</h3>
+  <div class="quiz" data-id="qz6" data-answer="2">
+    <p class="qtext">Si det A = 0, entonces A…</p>
+    <button class="opt">Es la matriz identidad.</button>
+    <button class="opt">Es invertible, pero complicada.</button>
+    <button class="opt">No tiene inversa.</button>
+    <p class="explain">A⁻¹ = adj(A)/det(A). Si det = 0 no se puede dividir: la matriz es singular y no hay inversa.</p>
+  </div>
+  <div class="quiz" data-id="qz7" data-answer="1">
+    <p class="qtext">Para resolver AX = B con A invertible, ¿cómo despejas X?</p>
+    <button class="opt">X = B·A⁻¹</button>
+    <button class="opt">X = A⁻¹·B</button>
+    <button class="opt">X = A·B⁻¹</button>
+    <p class="explain">Multiplica por A⁻¹ por la izquierda en ambos lados: A⁻¹(AX) = A⁻¹B → X = A⁻¹B. El orden importa porque las matrices no conmutan.</p>
+  </div>
+  <div class="quiz" data-id="qz8" data-answer="0">
+    <p class="qtext">En una matriz de transición estocástica (columnas), ¿qué propiedad cumplen las columnas?</p>
+    <button class="opt">Suman 1.</button>
+    <button class="opt">Son todas iguales.</button>
+    <button class="opt">Suman 0.</button>
+    <p class="explain">Cada columna dice cómo se reparte la población de un estado: las fracciones suman 1 (por eso no se pierde población).</p>
+  </div>
+
+  <details class="src">
+    <summary>Fuentes de este módulo</summary>
+    <ul>
+      <li>PPT 2.1 (definición y operaciones), 2.2 (inversa: adjunta), 2.3 (sistemas, estocásticas).</li>
+      <li>Apunte 3 «Matrices» (incluye adjunta y sistemas).</li>
+      <li>Guía de propuestos semana 6–8 (ej. 1–4: matrices, inversas, sistemas, Usachilandia).</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ UNIDAD 3 · SUCESIONES ============ -->
+<section class="sec" id="u3">
+  <h2 class="sechead"><span class="modnum">3</span> Sucesiones, series y binomio <span class="pill red">🔴</span><span class="meta">sem 9–11 · ~25 min</span></h2>
+
+  <div class="card lead-card">
+    <p class="idea">«Se duplica» → progresión geométrica; «suma 3 cada vez» → aritmética; «a largo plazo» → serie infinita; «(a+b)ⁿ» → binomio. Reconocer el patrón es todo.</p>
+    <p class="small muted">La teoría está floja en el material (no hay PPT), pero hay 5 resueltos del profe y una guía entera de binomio: son plantillas cortas y muy rentables.</p>
+  </div>
+
+  <h3>Conceptos clave</h3>
+  <div class="grid2">
+    <div class="card concept">
+      <h4>Progresión aritmética (PA)</h4>
+      <p class="simple">Se suma una diferencia d constante.</p>
+      <div class="formula">a<sub>n</sub> = a₁ + (n−1)·d</div>
+    </div>
+    <div class="card concept">
+      <h4>Progresión geométrica (PG)</h4>
+      <p class="simple">Se multiplica por una razón c constante («se duplica» → c = 2).</p>
+      <div class="formula">a<sub>n</sub> = a₁ · c<sup>n−1</sup></div>
+    </div>
+    <div class="card concept">
+      <h4>Serie geométrica infinita</h4>
+      <p class="simple">Sumar infinitos términos de una PG que se achica.</p>
+      <div class="formula">S<sub>∞</sub> = a₁ / (1 − c), &nbsp;|c| &lt; 1</div>
+      <p class="small muted">«A largo plazo» → usa esto.</p>
+    </div>
+    <div class="card concept">
+      <h4>Factoriales</h4>
+      <p class="simple">n! = n(n−1)···1. Se simplifican antes de multiplicar.</p>
+      <div class="formula">7!/3! = 4·5·6·7 = 840</div>
+    </div>
+    <div class="card concept">
+      <h4>Coeficiente binomial</h4>
+      <p class="simple">Cuántas formas de elegir k de n.</p>
+      <div class="formula">C(n,k) = n! / (k!(n−k)!)</div>
+    </div>
+    <div class="card concept">
+      <h4>Teorema del binomio</h4>
+      <p class="simple">Desarrollar (x+y)ⁿ sin multiplicar todo.</p>
+      <div class="formula">(x+y)ⁿ = Σ<sub>k=0..n</sub> C(n,k)·x<sup>n−k</sup>·y<sup>k</sup></div>
+      <p class="small muted">El término k (empezando en 0) tiene exponente k en y. Para «término libre de x»: el exponente de x debe quedar 0 → despejar k.</p>
+    </div>
+  </div>
+
+  <h3>La receta de Bond</h3>
+  <div class="card">
+    <ol class="receta">
+      <li><b>Identifica el patrón</b>: si dice «cada año +5 %» o «se duplica» → PG; si dice «+3 cada vez» → PA.</li>
+      <li><b>Si es PA/PG</b>: escribe a₁ y d o c; aplica la fórmula del término n.</li>
+      <li><b>Si es «a largo plazo»</b>: S∞ = a₁/(1−c) con |c|&lt;1.</li>
+      <li><b>Si es binomio</b>: término k (de 0 a n) = C(n,k)·x<sup>n−k</sup>·y<sup>k</sup>. Para un exponente pedido, plantea la ecuación en k.</li>
+      <li><b>Verifica</b> con los primeros términos (n=1, n=2) y con el triángulo de Pascal.</li>
+    </ol>
+  </div>
+
+  <div class="callout trap">
+    <b>Trampas</b>
+    El término n de una PG lleva <b>n−1</b>, no n. El signo de la razón c puede ser negativo (sucesiones alternadas). En el binomio, k empieza en 0: el «primer término» es k=0. Y no olvides el coeficiente numérico (6x²)<sup>n−k</sup>: también se eleva.
+  </div>
+
+  <h3>Ejemplo resuelto · El término libre de x</h3>
+  <p class="small muted">De la guía de propuestos semana 11 (ej. 5): (6x² − 2/x²)¹². ¿Qué valor de k da el término libre de x?</p>
+  <div class="think"><span class="t">🧠 Cómo lo pienso antes de calcular</span><ul>
+    <li>El término k es C(12,k)·(6x²)<sup>12−k</sup>·(−2/x²)<sup>k</sup>.</li>
+    <li>El exponente de x es 2(12−k) − 2k. «Libre de x» = exponente 0.</li>
+    <li>Resuelvo la ecuación en k y ese es el término pedido.</li></ul></div>
+  <div class="steps">
+    <div class="hdr">🧮 Despejar k</div>
+    <div class="step"><div class="no"></div><div class="body"><p>Exponente de x en el término k: (x²)<sup>12−k</sup> · (x⁻²)<sup>k</sup> → 2(12−k) − 2k = 24 − 4k.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>Libre de x → 24 − 4k = 0 → <b>k = 6</b>.</p></div></div>
+    <div class="step answer"><div class="no"></div><div class="body"><p>El término libre es C(12,6)·6⁶·(−2)⁶ = 924 · 46 656 · 64 = <b>2 759 049 216</b>. (Sí, el número es enorme: el profe pide el k o el término; lo importante es el método.)</p></div></div>
+  </div>
+
+  <h3>Ahora te toca a ti</h3>
+
+  <div class="problem" id="p-s1" data-id="s1" data-principle="sucesiones" data-answer="32" data-tol="0.1" data-unit="">
+    <div class="phead"><span class="pid">S1 · PA</span></div>
+    <p class="stmt">Una progresión aritmética parte en a₁ = 5 y suma 3 cada vez. ¿Cuánto vale el décimo término?</p>
+    <div class="hint">aₙ = a₁ + (n−1)d.</div>
+    <div class="hint">a₁₀ = 5 + 9·3.</div>
+    <div class="solution"><p><b>32</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-s2" data-id="s2" data-principle="sucesiones" data-answer="64000" data-tol="200" data-unit="">
+    <div class="phead"><span class="pid">S2 · PG (bacterias, resueltos 9–10, ej. 1)</span></div>
+    <p class="stmt">Una bacteria se duplica: a₁ = 500, aₙ = 500·2<sup>n−1</sup>. ¿Cuánto vale a₈?</p>
+    <div class="hint">2⁷ = 128.</div>
+    <div class="solution"><p>500·128 = <b>64 000</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-s3" data-id="s3" data-principle="sucesiones" data-answer="2000" data-tol="10" data-unit="(N)">
+    <div class="phead"><span class="pid">S3 · serie infinita (resueltos 9–10, ej. 4)</span></div>
+    <p class="stmt">Cada año se sobrevive el 90 % y se liberan N moscas nuevas: total = N + 0,9N + 0,9²N + … Si el total es 20 000, ¿cuánto vale N?</p>
+    <div class="hint">S∞ = a₁/(1−c) con a₁ = N y c = 0,9.</div>
+    <div class="hint">20 000 = N / (1 − 0,9) = N / 0,1.</div>
+    <div class="solution"><p>N = 20 000·0,1 = <b>2 000</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-s4" data-id="s4" data-principle="binomio" data-answer="840" data-tol="1" data-unit="">
+    <div class="phead"><span class="pid">S4 · factoriales (propuestos S11, ej. 1)</span></div>
+    <p class="stmt">Calcula 7! / 3!.</p>
+    <div class="hint">7!/3! = 4·5·6·7 (se cancela 3!).</div>
+    <div class="solution"><p>4·5·6·7 = <b>840</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-s5" data-id="s5" data-principle="binomio" data-answer="20" data-tol="0.1" data-unit="">
+    <div class="phead"><span class="pid">S5 · coeficiente binomial</span></div>
+    <p class="stmt">¿Cuál es el coeficiente de x³y³ en (x + y)⁶?</p>
+    <div class="hint">El término con y³ es k=3: C(6,3)·x³·y³.</div>
+    <div class="hint">C(6,3) = 6!/(3!·3!) = 20.</div>
+    <div class="solution"><p>C(6,3) = <b>20</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-s6" data-id="s6" data-principle="binomio" data-answer="6" data-tol="0.02" data-unit="k">
+    <div class="phead"><span class="pid">S6 · término libre de x (propuestos S11, ej. 5)</span></div>
+    <p class="stmt">En el desarrollo de (6x² − 2/x²)¹², ¿qué valor de k (el índice que empieza en 0) hace que el término sea libre de x?</p>
+    <div class="hint">Exponente de x en el término k: 2(12−k) − 2k.</div>
+    <div class="hint">= 24 − 4k = 0.</div>
+    <div class="solution"><p>k = <b>6</b>.</p></div>
+  </div>
+
+  <h3>Autochequeo rápido</h3>
+  <div class="quiz" data-id="qz9" data-answer="1">
+    <p class="qtext">Una población crece 5 % cada año. ¿Es PA o PG?</p>
+    <button class="opt">PA, con diferencia 5.</button>
+    <button class="opt">PG, con razón 1,05.</button>
+    <button class="opt">Serie infinita.</button>
+    <p class="explain">«Crece un porcentaje» = multiplicar cada año por 1,05 → progresión geométrica con c = 1,05.</p>
+  </div>
+  <div class="quiz" data-id="qz10" data-answer="2">
+    <p class="qtext">¿Cuándo converge la serie geométrica infinita?</p>
+    <button class="opt">Siempre.</button>
+    <button class="opt">Cuando c &gt; 1.</button>
+    <button class="opt">Cuando |c| &lt; 1; su suma es a₁/(1−c).</button>
+    <p class="explain">Si |c|&lt;1 los términos se achican y suma finita. Si |c|≥1, la serie diverge. En las moscas: c = 0,9 &lt; 1.</p>
+  </div>
+
+  <details class="src">
+    <summary>Fuentes de este módulo</summary>
+    <ul>
+      <li>Guía de resueltos semana 9–10 (ej. 1–5: bacterias, bomba de vacío, moscas, Pitágoras con PA).</li>
+      <li>Guía de propuestos semana 11 (factoriales, binomio, término k-ésimo, término libre).</li>
+      <li>Programa oficial, semanas 9–11 (unidades 3.1–3.3).</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ UNIDAD 4 · POLINOMIOS ============ -->
+<section class="sec" id="u4">
+  <h2 class="sechead"><span class="modnum">4</span> Polinomios y funciones racionales <span class="pill red">🔴</span><span class="meta">sem 12–13 · ~30 min</span></h2>
+
+  <div class="card lead-card">
+    <p class="idea">Una raíz es un regalo: si P(a)=0, entonces (x−a) divide a P. Divides, bajas el grado y repites. Así el profe desarmó polinomios de grado 6 y 8.</p>
+    <p class="small muted">Sin PPT ni apunte propios, pero con 5 resueltos muy completos (semana 13) y una guía de propuestos (semana 12). Es la mejor evidencia de lo que el profe considera «técnica».</p>
+  </div>
+
+  <h3>Conceptos clave</h3>
+  <div class="grid2">
+    <div class="card concept">
+      <h4>Raíz y teorema del factor</h4>
+      <p class="simple">Si P(a) = 0, (x − a) divide a P(x).</p>
+      <div class="formula">P(a) = 0 ⇔ (x − a) | P(x)</div>
+    </div>
+    <div class="card concept">
+      <h4>División de polinomios</h4>
+      <p class="simple">Divides como con números: grado del cuociente = grado P − grado D.</p>
+      <div class="formula">P(x) = D(x)·Q(x) + R(x)</div>
+      <p class="small muted">Si R = 0, D es factor.</p>
+    </div>
+    <div class="card concept">
+      <h4>Estrategia: bajar el grado</h4>
+      <p class="simple">Tomas una raíz → divides → al cuociente le buscas otra raíz → repites.</p>
+      <p class="small">P(x) = (x−r₁)(x−r₂)··· · Q(x)<br>Hasta que Q sea cuadrática: ahí, fórmula.</p>
+    </div>
+    <div class="card concept">
+      <h4>Bicuadrada</h4>
+      <p class="simple">Solo potencias pares: cambia u = x².</p>
+      <div class="formula">ax⁴ + bx² + c = 0 → a u² + b u + c = 0</div>
+      <p class="small muted">Cada u &gt; 0 da dos raíces reales; u &lt; 0 da complejas.</p>
+    </div>
+    <div class="card concept">
+      <h4>Multiplicidad</h4>
+      <p class="simple">Si el factor (x−r) aparece k veces, r es raíz de multiplicidad k (en el gráfico «rebota»).</p>
+      <p class="small muted">x²(x−1) → 0 es raíz doble.</p>
+    </div>
+    <div class="card concept">
+      <h4>Funciones racionales y asíntotas</h4>
+      <p class="simple">f(x) = P(x)/Q(x).</p>
+      <p class="small"><b>Vertical:</b> en las raíces de Q que no anulan P.<br><b>Horizontal:</b> si grados iguales → cociente de coeficientes principales; si grado P &lt; grado Q → y = 0.</p>
+    </div>
+  </div>
+
+  <h3>La receta de Bond</h3>
+  <div class="card">
+    <ol class="receta">
+      <li><b>¿Te dan una raíz?</b> Verifica P(a)=0 → escribe el factor (x−a).</li>
+      <li><b>Divide</b> (división larga o sintética) por ese factor → cuociente de grado menor.</li>
+      <li><b>Repite</b> con el cuociente. Si queda cuadrática → fórmula; si solo potencias pares → u = x².</li>
+      <li><b>Lista todas las raíces</b> (con multiplicidad) y escribe la factorización.</li>
+      <li><b>Verifica</b>: multiplica los factores y compara el coeficiente principal; revisa la suma de raíces.</li>
+    </ol>
+  </div>
+
+  <div class="callout trap">
+    <b>Trampas</b>
+    Al dividir por un factor <b>no pierdas la raíz que usaste</b>. En la fórmula cuadrática: si el discriminante es negativo, las raíces son complejas (bienvenido a la unidad 5). Para la asíntota horizontal <b>compara grados</b>, no reeplances a mano. Y ojo con el coeficiente principal al factorizar (puede no ser 1).
+  </div>
+
+  <h3>Ejemplo resuelto · El polinomio de grado 6</h3>
+  <p class="small muted">Guía de resueltos semana 13 (ej. 4). P(x) = x⁶ − 4x⁵ − 61x⁴ + 160x³ + 984x² − 576x − 3024, con raíces conocidas −3 y 7.</p>
+  <div class="think"><span class="t">🧠 Cómo lo pienso antes de calcular</span><ul>
+    <li>Dos raíces → dos factores: (x+3) y (x−7). Su producto es cuadrático.</li>
+    <li>Divido el grado 6 por ese cuadrático y veo qué queda.</li>
+    <li>Si el cuociente es bicuadrado → cambio u = x².</li></ul></div>
+  <div class="steps">
+    <div class="hdr">🧮 Paso a paso</div>
+    <div class="step"><div class="no"></div><div class="body"><p>Factores: (x + 3)(x − 7) = x² − 4x − 21.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>Divido: P(x) ÷ (x² − 4x − 21) = <b>x⁴ − 40x² + 144</b> (resto 0).</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>Bicuadrada: u = x² → u² − 40u + 144 = 0 → u = (40 ± √(1600−576))/2 = (40 ± 32)/2 → u = <b>36</b> o <b>4</b>.</p></div></div>
+    <div class="step answer"><div class="no"></div><div class="body"><p>x = ±6, ±2. Raíces: <b>−3, 7, 6, −6, 2, −2</b>. Factorización: (x+3)(x−7)(x−6)(x+6)(x−2)(x+2). Verificación: suma de raíces = 4 = −(−4)/1 ✓.</p></div></div>
+  </div>
+
+  <h3>Ahora te toca a ti</h3>
+
+  <div class="problem" id="p-p1" data-id="p1" data-principle="polinomios" data-answer="2" data-tol="0.01" data-unit="">
+    <div class="phead"><span class="pid">P1 · raíces (resueltos 13, ej. 1)</span></div>
+    <p class="stmt">P(x) = x³ − 7x + 6 tiene raíces en x = −3, 1, 2. ¿Cuál es la mayor?</p>
+    <div class="hint">Evalúa: P(1) = 1 − 7 + 6 = 0; P(2) = 8 − 14 + 6 = 0.</div>
+    <div class="solution"><p>La mayor es <b>2</b>. Factorización: (x+3)(x−1)(x−2).</p></div>
+  </div>
+
+  <div class="problem" id="p-p2" data-id="p2" data-principle="polinomios" data-answer="-1" data-tol="0.02" data-unit="">
+    <div class="phead"><span class="pid">P2 · división</span></div>
+    <p class="stmt">Divide x³ − 3x² + 4 por (x − 2). ¿Cuál es el coeficiente de x en el cuociente?</p>
+    <div class="hint">El cuociente es de grado 2. Haz la división larga.</div>
+    <div class="hint">x³−3x²+4 = (x−2)(x² − x − 2).</div>
+    <div class="solution"><p>El cuociente es x² − x − 2 → el coeficiente de x es <b>−1</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-p3" data-id="p3" data-principle="polinomios" data-answer="3" data-tol="0.05" data-unit="">
+    <div class="phead"><span class="pid">P3 · bicuadrada</span></div>
+    <p class="stmt">Resuelve x⁴ − 13x² + 36 = 0. ¿Cuál es su raíz mayor?</p>
+    <div class="hint">u = x² → u² − 13u + 36 = 0.</div>
+    <div class="hint">(u − 4)(u − 9) = 0 → x² = 4 o x² = 9.</div>
+    <div class="solution"><p>Raíces: ±2, ±3. La mayor es <b>3</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-p4" data-id="p4" data-principle="polinomios" data-answer="2" data-tol="0.05" data-unit="(multiplicidad)">
+    <div class="phead"><span class="pid">P4 · multiplicidad (resueltos 13, ej. 3)</span></div>
+    <p class="stmt">Factoriza totalmente x⁴ + 3x³ − 4x. ¿Qué multiplicidad tiene la raíz x = −2?</p>
+    <div class="hint">Saca factor común x: x(x³ + 3x² − 4).</div>
+    <div class="hint">El cúbico se factoriza como (x−1)(x+2)².</div>
+    <div class="solution"><p>x(x−1)(x+2)² → la raíz −2 tiene multiplicidad <b>2</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-p5" data-id="p5" data-principle="polinomios" data-answer="2" data-tol="0.05" data-unit="(y)">
+    <div class="phead"><span class="pid">P5 · asíntota horizontal</span></div>
+    <p class="stmt">¿Cuál es la asíntota horizontal de f(x) = (2x² + 3)/(x² − 4)? (responde la coordenada y)</p>
+    <div class="hint">Los grados del numerador y denominador son iguales (2).</div>
+    <div class="hint">Cociente de los coeficientes principales: 2/1.</div>
+    <div class="solution"><p>y = <b>2</b>. (Asíntotas verticales en x=2 y x=−2.)</p></div>
+  </div>
+
+  <h3>Autochequeo rápido</h3>
+  <div class="quiz" data-id="qz11" data-answer="1">
+    <p class="qtext">Si P(3) = 0, ¿qué puedes afirmar?</p>
+    <button class="opt">(x + 3) divide a P(x).</button>
+    <button class="opt">(x − 3) es factor de P(x).</button>
+    <button class="opt">P no tiene más raíces.</button>
+    <p class="explain">Teorema del factor: P(a)=0 ⇔ (x−a) es divisor. Con a=3: (x−3). Ojo con el signo.</p>
+  </div>
+  <div class="quiz" data-id="qz12" data-answer="0">
+    <p class="qtext">En f(x) = (3x² + 1)/(x³ − 1), la asíntota horizontal es…</p>
+    <button class="opt">y = 0 (grado del numerador &lt; del denominador).</button>
+    <button class="opt">y = 3.</button>
+    <button class="opt">No tiene.</button>
+    <p class="explain">Si el grado de arriba es menor que el de abajo, f(x) → 0 cuando x→∞: asíntota horizontal y = 0.</p>
+  </div>
+
+  <details class="src">
+    <summary>Fuentes de este módulo</summary>
+    <ul>
+      <li>Guía de resueltos semana 13 (ej. 1–5: factorizar, tabla de signos, grado 6 y grado 8).</li>
+      <li>Guía de propuestos semana 12 (gráficos, raíces, traslaciones, derivadas, máx/mín).</li>
+      <li>Programa oficial, semanas 12–13 (unidades 4.1–4.2).</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ UNIDAD 5 · COMPLEJOS ============ -->
+<section class="sec" id="u5">
+  <h2 class="sechead"><span class="modnum">5</span> Números complejos <span class="pill red">🔴</span><span class="meta">sem 14–15 · ~30 min</span></h2>
+
+  <div class="card lead-card">
+    <p class="idea">Un complejo es un punto (a, b) del plano. Con módulo y ángulo lo conviertes en «recta polar» y las potencias se vuelven simples: multiplicas módulos y sumas ángulos.</p>
+    <p class="small muted">Lo último que se dictó en el semestre, con la guía de resueltos más «receta» de todas: la hoja trae la lista de fórmulas al inicio porque el profe espera que las uses. Lo último, en prueba de todo el semestre, suele pesar.</p>
+  </div>
+
+  <h3>Conceptos clave</h3>
+  <div class="grid2">
+    <div class="card concept">
+      <h4>Forma binomial y conjugado</h4>
+      <p class="simple">z = a + bi, con i² = −1. El conjugado cambia el signo de la parte imaginaria.</p>
+      <div class="formula">z̄ = a − bi · z·z̄ = a² + b²</div>
+    </div>
+    <div class="card concept">
+      <h4>Módulo y argumento</h4>
+      <p class="simple">Distancia al origen y ángulo con el eje x positivo.</p>
+      <div class="formula">|z| = √(a² + b²)</div>
+      <div class="formula">σ = tan⁻¹(b/a) si a&gt;0<br>σ = 180° + tan⁻¹(b/a) si a&lt;0<br>σ = 90° (b&gt;0) o 270° (b&lt;0) si a=0</div>
+      <p class="small muted">¡El cuadrante manda! Usa la regla del profe.</p>
+    </div>
+    <div class="card concept">
+      <h4>Formas polar y exponencial</h4>
+      <p class="simple">Otra forma de escribir el mismo complejo.</p>
+      <div class="formula">z = |z|(cos σ + i sen σ)<br>z = |z|·e<sup>iσ</sup></div>
+    </div>
+    <div class="card concept">
+      <h4>Teorema de Moivre</h4>
+      <p class="simple">Para potencias: multiplica el ángulo por el exponente.</p>
+      <div class="formula">zⁿ = |z|ⁿ (cos nσ + i sen nσ)</div>
+      <p class="small muted">Receta del profe: pasa a exponencial → absorbe el exponente → vuelve a polar → binomial.</p>
+    </div>
+    <div class="card concept">
+      <h4>Raíces n-ésimas</h4>
+      <p class="simple">Todo complejo no nulo tiene n raíces, repartidas en un círculo.</p>
+      <div class="formula">w<sub>k</sub> = ⁿ√|z| · [cos αₖ + i sen αₖ]</div>
+      <div class="formula">αₖ = (σ + 360°(k−1)) / n, &nbsp;k = 1…n</div>
+      <p class="small muted">¡k−1, no k! (convención del profe).</p>
+    </div>
+    <div class="card concept">
+      <h4>Operaciones</h4>
+      <p class="simple">Se multiplica como binomios (i²=−1); en polar, módulos se multiplican y ángulos se suman.</p>
+      <div class="formula">z·w = |z||w| ∠ (σ+τ)</div>
+    </div>
+  </div>
+
+  <h3>La receta de Bond</h3>
+  <div class="card">
+    <ol class="receta">
+      <li><b>Calcula |z| y σ</b> (con cuadrante). Escribe la forma polar o exponencial.</li>
+      <li><b>Si es potencia</b>: eleva el módulo y multiplica el ángulo (Moivre).</li>
+      <li><b>Si es raíz</b>: |w| = ⁿ√|z|; αₖ = (σ + 360°(k−1))/n para k = 1…n; escribe cada una y, si piden, gráfiticas (están sobre un círculo).</li>
+      <li><b>Vuelve a la forma pedida</b> (binomial: cos y sen con calculadora en grados).</li>
+      <li><b>Verifica</b>: eleva una raíz a n y comprueba que da z.</li>
+    </ol>
+  </div>
+
+  <div class="callout trap">
+    <b>Trampas</b>
+    El <b>cuadrante</b> del argumento (a&lt;0 → +180°; a=0 → 90°/270°). El <b>k−1</b> en la fórmula de las raíces. Cuando piden «todas las raíces», son exactamente n: no des una sola. Y cuida las potencias de i: i, −1, −i, 1 (ciclo de 4).
+  </div>
+
+  <h3>Ejemplo resuelto · (1 + i)¹⁰</h3>
+  <p class="small muted">Guía de resueltos semana 14–15 (ej. 1b), paso a paso con la receta del profe.</p>
+  <div class="think"><span class="t">🧠 Cómo lo pienso antes de calcular</span><ul>
+    <li>No voy a multiplicar (1+i) diez veces: está la forma exponencial.</li>
+    <li>|1+i| = √2; σ = tan⁻¹(1/1) = 45°.</li>
+    <li>Con Moivre: (√2)¹⁰ = 32; el ángulo 10·45° = 450° ≡ 90°.</li></ul></div>
+  <div class="steps">
+    <div class="hdr">🧮 Paso a paso</div>
+    <div class="step"><div class="no"></div><div class="body"><p>|z| = √(1²+1²) = √2; σ = tan⁻¹(1/1) = 45°.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>(1+i)¹⁰ = (√2)¹⁰ · e<sup>i·10·45°</sup> = 32 · e<sup>i·450°</sup>.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>450° = 360° + 90°. Entonces cos 450° = cos 90° = 0; sen 450° = 1.</p></div></div>
+    <div class="step answer"><div class="no"></div><div class="body"><p>(1+i)¹⁰ = 32(0 + i) = <b>32 i</b>. ✓</p></div></div>
+  </div>
+
+  <h3>Ejemplo resuelto · Las raíces de w² = −4i</h3>
+  <p class="small muted">Guía de resueltos semana 14–15 (ej. 2b). Ojo: a = 0 → el argumento es 270°.</p>
+  <div class="think"><span class="t">🧠 Cómo lo pienso antes de calcular</span><ul>
+    <li>z = −4i → a = 0 y b &lt; 0 → σ = 270°. |z| = 4.</li>
+    <li>n = 2 → |w| = √4 = 2; αₖ = (270° + 360°(k−1))/2.</li>
+    <li>k=1: 135°; k=2: 315°.</li></ul></div>
+  <div class="steps">
+    <div class="hdr">🧮 Paso a paso</div>
+    <div class="step"><div class="no"></div><div class="body"><p>|z| = 4, σ = 270°.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>|w| = √4 = 2. &nbsp; α₁ = (270° + 0)/2 = 135°; &nbsp; α₂ = (270° + 360°)/2 = 315°.</p></div></div>
+    <div class="step answer"><div class="no"></div><div class="body"><p>w₁ = 2(cos 135° + i sen 135°) = <b>−√2 + i√2</b>;<br>w₂ = 2(cos 315° + i sen 315°) = <b>√2 − i√2</b>.</p></div></div>
+  </div>
+
+  <h3>Ahora te toca a ti</h3>
+
+  <div class="problem" id="p-c1" data-id="c1" data-principle="complejos" data-answer="4" data-tol="0.05" data-unit="(parte imaginaria)">
+    <div class="phead"><span class="pid">C1 · potencia (resueltos 14–15, ej. 1a)</span></div>
+    <p class="stmt">Calcula (2 + i)². ¿Cuál es su parte imaginaria?</p>
+    <div class="hint">(2+i)² = 4 + 4i + i²; recuerda i² = −1.</div>
+    <div class="solution"><p>(2+i)² = 4 + 4i − 1 = 3 + 4i → parte imaginaria <b>4</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-c2" data-id="c2" data-principle="complejos" data-answer="123.7" data-tol="1.5" data-unit="°">
+    <div class="phead"><span class="pid">C2 · argumento (cuadrante II)</span></div>
+    <p class="stmt">¿Cuál es el argumento de z = −2 + 3i, en grados [0°, 360°)?</p>
+    <div class="hint">a = −2 &lt; 0 → σ = 180° + tan⁻¹(3/(−2)).</div>
+    <div class="hint">tan⁻¹(−1,5) ≈ −56,31°.</div>
+    <div class="solution"><p>σ = 180° − 56,31° ≈ <b>123,7°</b>. (Está en el II cuadrante.)</p></div>
+  </div>
+
+  <div class="problem" id="p-c3" data-id="c3" data-principle="complejos" data-answer="5.83" data-tol="0.1" data-unit="">
+    <div class="phead"><span class="pid">C3 · módulo</span></div>
+    <p class="stmt">Calcula |−3 − 5i|.</p>
+    <div class="hint">√(a² + b²) = √(9 + 25).</div>
+    <div class="solution"><p>√34 ≈ <b>5,83</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-c4" data-id="c4" data-principle="complejos" data-answer="2" data-tol="0.02" data-unit="">
+    <div class="phead"><span class="pid">C4 · raíces (resueltos 14–15, ej. 2b)</span></div>
+    <p class="stmt">Para la ecuación w² = −4i: ¿cuál es el módulo de las raíces?</p>
+    <div class="hint">|w| = √|z| con |z| = 4.</div>
+    <div class="solution"><p>|w| = <b>2</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-c5" data-id="c5" data-principle="complejos" data-answer="-64" data-tol="0.5" data-unit="">
+    <div class="phead"><span class="pid">C5 · Moivre</span></div>
+    <p class="stmt">Calcula (√3 + i)⁶. (da el número real que resulta)</p>
+    <div class="hint">|√3+i| = 2; argumento = tan⁻¹(1/√3) = 30°.</div>
+    <div class="hint">2⁶ = 64; 6·30° = 180° → cos 180° = −1.</div>
+    <div class="solution"><p>64·(cos 180° + i sen 180°) = 64·(−1) = <b>−64</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-c6" data-id="c6" data-principle="complejos" data-answer="11.25" data-tol="0.3" data-unit="°">
+    <div class="phead"><span class="pid">C6 · raíces (resueltos 14–15, ej. 2a)</span></div>
+    <p class="stmt">Para w⁴ = 1 + i: ¿cuál es el argumento de la primera raíz (k = 1)?</p>
+    <div class="hint">σ de 1+i = 45°; α₁ = (σ + 0)/4.</div>
+    <div class="solution"><p>α₁ = 45°/4 = <b>11,25°</b>. (Las otras: 101,25°; 191,25°; 281,25°.)</p></div>
+  </div>
+
+  <h3>Autochequeo rápido</h3>
+  <div class="quiz" data-id="qz13" data-answer="2">
+    <p class="qtext">¿Cuál es el argumento de z = 5i?</p>
+    <button class="opt">0°</button>
+    <button class="opt">45°</button>
+    <button class="opt">90°</button>
+    <p class="explain">a = 0 y b = 5 &gt; 0: el complejo está sobre el eje y positivo → σ = 90°. Caso especial de la fórmula del profe.</p>
+  </div>
+  <div class="quiz" data-id="qz14" data-answer="1">
+    <p class="qtext">¿Cuántas raíces distintas tiene w⁵ = 3 − 4i?</p>
+    <button class="opt">Una.</button>
+    <button class="opt">Cinco.</button>
+    <button class="opt">Dos.</button>
+    <p class="explain">Todo complejo no nulo tiene exactamente n raíces n-ésimas, repartidas en un círculo: αₖ = (σ+360°(k−1))/5, k = 1…5.</p>
+  </div>
+
+  <details class="src">
+    <summary>Fuentes de este módulo</summary>
+    <ul>
+      <li>Guía de resueltos semana 14–15 (ej. 1a–f potencias; 2a–d raíces).</li>
+      <li>Programa oficial, semanas 14–15 (unidades 5.1–5.2).</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ SIMULACRO ============ -->
+<section class="sec" id="simulacro">
+  <h2 class="sechead"><span class="modnum">🎯</span> Simulacro exprés <span class="meta">25 min</span></h2>
+
+  <div class="card lead-card">
+    <p class="idea">Ocho problemas mezclados de todo el semestre, sin pistas. Si contestas bien 6 o más, llegas tranquilo. Si no, ya sabes qué unidad repetir.</p>
+    <div class="timerbar">
+      <button type="button" class="btn primary" id="startTimer">⏱ Iniciar cuenta atrás (25:00)</button>
+      <div id="timer">25:00</div>
+    </div>
+    <p class="small muted">Marca el reloj, tapa los apuntes y no mires la solución hasta terminar. Responde con número (punto o coma).</p>
+  </div>
+
+  <div class="problem" id="p-sim1" data-id="sim1" data-principle="matrices" data-answer="-3" data-tol="0.1" data-unit="">
+    <div class="phead"><span class="pid">S1 · determinante</span></div>
+    <p class="stmt">Calcula el determinante de [[1,2,3],[4,5,6],[7,8,10]].</p>
+    <div class="hint">Expande por la primera fila.</div>
+    <div class="solution"><p>1(50−48) − 2(40−42) + 3(32−35) = 2 + 4 − 9 = <b>−3</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-sim2" data-id="sim2" data-principle="vectores" data-answer="3" data-tol="0.05" data-unit="">
+    <div class="phead"><span class="pid">S2 · módulo</span></div>
+    <p class="stmt">Calcula el módulo del vector (2, −1, 2).</p>
+    <div class="solution"><p>√(4+1+4) = √9 = <b>3</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-sim3" data-id="sim3" data-principle="complejos" data-answer="225" data-tol="1" data-unit="°">
+    <div class="phead"><span class="pid">S3 · argumento</span></div>
+    <p class="stmt">¿Cuál es el argumento de z = −1 − i en [0°, 360°)?</p>
+    <div class="hint">a&lt;0, b&lt;0 → III cuadrante: 180° + tan⁻¹(b/a).</div>
+    <div class="solution"><p>180° + 45° = <b>225°</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-sim4" data-id="sim4" data-principle="sucesiones" data-answer="96" data-tol="0.5" data-unit="">
+    <div class="phead"><span class="pid">S4 · PG</span></div>
+    <p class="stmt">Una PG tiene a₁ = 3 y razón 2 (aₙ = 3·2<sup>n−1</sup>). ¿Cuánto vale a₆?</p>
+    <div class="solution"><p>3·2⁵ = 3·32 = <b>96</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-sim5" data-id="sim5" data-principle="sucesiones" data-answer="2" data-tol="0.02" data-unit="">
+    <div class="phead"><span class="pid">S5 · serie infinita</span></div>
+    <p class="stmt">Calcula 1 + 1/2 + 1/4 + 1/8 + … (infinitos términos).</p>
+    <div class="hint">a₁ = 1, c = 1/2. S∞ = a₁/(1−c).</div>
+    <div class="solution"><p>1/(1−1/2) = <b>2</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-sim6" data-id="sim6" data-principle="matrices" data-answer="3" data-tol="0.05" data-unit="">
+    <div class="phead"><span class="pid">S6 · inversa 2×2</span></div>
+    <p class="stmt">Para A = [[2, 1], [5, 3]]: ¿cuál es el elemento (1,1) de A⁻¹?</p>
+    <div class="hint">det = 2·3 − 1·5 = 1. A⁻¹ = 1/det·[[d, −b], [−c, a]].</div>
+    <div class="solution"><p>3/1 = <b>3</b>. (A⁻¹ = [[3,−1],[−5,2]].)</p></div>
+  </div>
+
+  <div class="problem" id="p-sim7" data-id="sim7" data-principle="polinomios" data-answer="4" data-tol="0.02" data-unit="">
+    <div class="phead"><span class="pid">S7 · bicuadrada</span></div>
+    <p class="stmt">¿Cuántas raíces reales tiene x⁴ − 5x² + 4 = 0?</p>
+    <div class="hint">u = x² → u² − 5u + 4 = (u−1)(u−4) → u=1 o 4 → x=±1, ±2.</div>
+    <div class="solution"><p><b>4</b> raíces reales: 1, −1, 2, −2.</p></div>
+  </div>
+
+  <div class="problem" id="p-sim8" data-id="sim8" data-principle="binomio" data-answer="270" data-tol="0.5" data-unit="">
+    <div class="phead"><span class="pid">S8 · coeficiente</span></div>
+    <p class="stmt">¿Cuál es el coeficiente de x² en el desarrollo de (x + 3)⁵?</p>
+    <div class="hint">El término con x² es k=3: C(5,3)·x²·3³.</div>
+    <div class="solution"><p>10 · 27 = <b>270</b>.</p></div>
+  </div>
+
+  <p class="small muted">Cuando termines: mira tu puntaje arriba y vuelve al módulo de los que fallaste. Un problema fallado repetido a las 24 horas vale más que releer teoría.</p>
+</section>
+
+<!-- ============ FORMULARIO ============ -->
+<section class="sec" id="formulas">
+  <h2 class="sechead"><span class="modnum">Σ</span> Formulario de bolsillo</h2>
+  <p class="small muted">El último vistazo antes de entrar. Todo en Unicode, como te gusta.</p>
+
+  <div class="card">
+    <table>
+      <thead><tr><th>Tema</th><th>Fórmulas</th></tr></thead>
+      <tbody>
+        <tr><td>Exponentes</td><td>a<sup>m</sup>a<sup>n</sup> = a<sup>m+n</sup> · (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup> · a<sup>−n</sup> = 1/a<sup>n</sup></td></tr>
+        <tr><td>Cuadrática</td><td>x = (−b ± √(b²−4ac))/(2a) · suma raíces = −b/a</td></tr>
+        <tr><td>Trigonometría</td><td>sen²+cos² = 1 · θ<sub>ref</sub>: II → 180−θ₀ · III → 180+θ₀ · IV → 360−θ₀</td></tr>
+        <tr><td>Vectores</td><td>AB = B−A · |v| = √(Σv<sub>i</sub>²) · v·w = Σv<sub>i</sub>w<sub>i</sub> · cos θ = (v·w)/(|v||w|)</td></tr>
+        <tr><td>Cruz y área</td><td>u = v×w (determinante i,j,k) · Área triángulo = |v×w|/2</td></tr>
+        <tr><td>Independencia</td><td>3 vectores en ℝ³: det(columnas) ≠ 0 ⇔ base</td></tr>
+        <tr><td>Determinante</td><td>2×2: ad−bc · 3×3: Sarrus/cofactores · det(AB)=detA·detB</td></tr>
+        <tr><td>Inversa</td><td>A⁻¹ = adj(A)/det A · [[a,b],[c,d]]⁻¹ = 1/(ad−bc)[[d,−b],[−c,a]] · [[A|I]] → [[I|A⁻¹]]</td></tr>
+        <tr><td>Sistemas</td><td>AX=B → X = A⁻¹B · Gauss-Jordan sobre [A|B]</td></tr>
+        <tr><td>Estocástica</td><td>p(t) = T<sup>t</sup>p(0) · columnas de T suman 1 · hacia atrás: T<sup>−1</sup></td></tr>
+        <tr><td>Sucesiones</td><td>PA: a<sub>n</sub>=a₁+(n−1)d · PG: a<sub>n</sub>=a₁c<sup>n−1</sup> · S∞=a₁/(1−c), |c|&lt;1</td></tr>
+        <tr><td>Binomio</td><td>C(n,k)=n!/(k!(n−k)!) · término k: C(n,k)x<sup>n−k</sup>y<sup>k</sup></td></tr>
+        <tr><td>Polinomios</td><td>P(a)=0 ⇔ (x−a)|P · bicuadrada: u=x² · asíntota horizontal: cociente de coeff. principales si grados iguales</td></tr>
+        <tr><td>Complejos</td><td>|z|=√(a²+b²) · σ con cuadrante · z=|z|e<sup>iσ</sup> · zⁿ=|z|ⁿ(cos nσ+i sen nσ)</td></tr>
+        <tr><td>Raíces n-ésimas</td><td>w<sub>k</sub> = ⁿ√|z| [cos αₖ + i sen αₖ] · αₖ = (σ+360°(k−1))/n, k=1…n</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip">
+    <b>Los 4 chequeos que te salvan</b>
+    1) ¿Escribí el factor con el signo correcto? (x − raíz) 2) ¿Revisé el cuadrante del ángulo? 3) ¿Multipliqué por la izquierda? 4) ¿Verifiqué sustituyendo?
+  </div>
+</section>
+
+<footer>
+  <p><b>Guía maestra · Álgebra · Prueba Final</b> — hecha por Bond 🐶 para Sebastián Honores (USACH, Ing. de Ejecución Industrial, programa vespertino).</p>
+  <p>Construida solo desde el material del prof. Juan Macías: programa oficial 281, PPT (microclases 0.1–2.3), Apunte 3, guías de propuestos y de resueltos — y las transcripciones de sus clases. Los problemas citan la guía o semana de origen; los que dicen «tipo» son variantes con el mismo esquema.</p>
+  <p>Prioridades y evidencia: <code>ramos/algebra/resumenes/temario-final-algebra.md</code>. Diseño instruccional basado en evidencia (ejemplos resueltos, autoexplicación, recuperación activa): <code>ramos/fisica/resumenes/pedagogia-fisica-evidencia.md</code>.</p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='bond-fisica-eval2-v1';
+  var state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){}
+  if(!state.solved) state.solved={};
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+
+  var problems=$$('.problem'), quizes=$$('.quiz'), total=problems.length+quizes.length;
+
+  function render(){
+    var ok=0;
+    problems.forEach(function(p){
+      var s=!!state.solved[p.getAttribute('data-id')];
+      if(s) ok++;
+      p.classList.toggle('solved', s);
+    });
+    quizes.forEach(function(q){
+      var s=!!state.solved[q.getAttribute('data-id')];
+      if(s) ok++;
+      q.classList.toggle('solved', s);
+    });
+    var pct = total ? Math.round(ok/total*100) : 0;
+    document.getElementById('progbar').style.width = pct+'%';
+    document.getElementById('progtext').textContent = pct+'% dominado';
+    document.getElementById('progcount').textContent = ok+' / '+total;
+    $$('.planitem input').forEach(function(cb){ cb.checked = !!(state.plan && state.plan[cb.getAttribute('data-plan')]); });
+  }
+
+  /* ---------- Primer paso: ¿qué principio gobierna? ---------- */
+  var PRINCIPIOS=[['fundamentos','🧮 Fundamentos'],['trig','📐 Trig'],['vectores','➡️ Vectores'],['matrices','🔢 Matrices'],['sucesiones','📈 Sucesiones'],['binomio','🎲 Binomio'],['polinomios','📐 Polinomios'],['complejos','🌀 Complejos']];
+
+  /* ---------- Problemas numéricos ---------- */
+  problems.forEach(function(p){
+    var id=p.getAttribute('data-id');
+    var sol=p.querySelector('.solution');
+    var hints=$$('.hint', p);
+    var ans=parseFloat(p.getAttribute('data-answer'));
+    var tol=p.getAttribute('data-tol') ? parseFloat(p.getAttribute('data-tol')) : Math.abs(ans)*0.01;
+
+    var row=document.createElement('div'); row.className='prob-row';
+    var input=document.createElement('input');
+    input.type='text'; input.setAttribute('inputmode','decimal'); input.setAttribute('autocomplete','off'); input.setAttribute('autocapitalize','off'); input.setAttribute('spellcheck','false');
+    input.placeholder='respuesta'; input.setAttribute('aria-label','Tu respuesta');
+    var unit=document.createElement('span'); unit.className='unit'; unit.textContent=p.getAttribute('data-unit')||'';
+    var check=document.createElement('button'); check.type='button'; check.className='btn primary'; check.textContent='Comprobar';
+    row.appendChild(input); row.appendChild(unit); row.appendChild(check);
+    p.appendChild(row);
+
+    var tools=document.createElement('div'); tools.className='prob-tools';
+    var hi=0;
+    if(hints.length){
+      var hb=document.createElement('button'); hb.type='button'; hb.className='btn ghost'; hb.textContent='💡 Pista (0/'+hints.length+')';
+      hb.addEventListener('click', function(){
+        if(hi<hints.length){ hints[hi].classList.add('show'); hi++; hb.textContent = hi<hints.length ? ('💡 Pista ('+hi+'/'+hints.length+')') : '💡 Sin más pistas'; if(hi>=hints.length) hb.disabled=true; }
+      });
+      tools.appendChild(hb);
+    }
+    if(sol){
+      var sb=document.createElement('button'); sb.type='button'; sb.className='btn ghost'; sb.textContent='Ver solución';
+      sb.addEventListener('click', function(){
+        var shown=sol.classList.toggle('show');
+        sb.textContent = shown ? 'Ocultar solución' : 'Ver solución';
+      });
+      tools.appendChild(sb);
+    }
+    if(tools.childNodes.length) p.appendChild(tools);
+
+    var fb=document.createElement('div'); fb.className='feedback'; p.appendChild(fb);
+
+    // --- casillero de principio ANTES de calcular ---
+    var pvals=(p.getAttribute('data-principle')||'').split(',').filter(Boolean);
+    var pb=null;
+    if(pvals.length && !state.solved[id]){
+      pb=document.createElement('div'); pb.className='principle';
+      var pt=document.createElement('p'); pt.className='pt'; pt.textContent='Antes de calcular: ¿qué herramienta pide este problema?';
+      var chips=document.createElement('div'); chips.className='chips';
+      var pl=document.createElement('p'); pl.className='pline'; 
+      var unlocked=false;
+      PRINCIPIOS.forEach(function(pr){
+        var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=pr[1];
+        b.addEventListener('click', function(){
+          if(unlocked) return;
+          if(pvals.indexOf(pr[0])>=0){
+            b.classList.add('right'); unlocked=true;
+            var names=pvals.map(function(v){ var f=PRINCIPIOS.filter(function(x){return x[0]===v})[0]; return f?f[1]:v; });
+            pl.textContent='✅ Sí. '+(pvals.length>1 ? 'Este problema combina: '+names.join(' y ')+'. ' : '')+'Ahora sí, a calcular.';
+            row.style.display=''; if(tools.childNodes.length) tools.style.display=''; fb.textContent='';
+          } else {
+            b.classList.add('bad'); b.disabled=true;
+            pl.textContent='🤔 No es esa. Mira qué te dan: ¿puntos?, ¿una matriz?, ¿una sucesión?, ¿un polinomio?, ¿un complejo?';
+          }
+        });
+        chips.appendChild(b);
+      });
+      pb.appendChild(pt); pb.appendChild(chips); pb.appendChild(pl);
+      var before=p.querySelector('.hint')||sol||row;
+      p.insertBefore(pb, before);
+      row.style.display='none'; tools.style.display='none';
+    }
+
+
+
+    function checkNow(){
+      var raw=(input.value||'').replace(',','.').trim();
+      var v=parseFloat(raw);
+      if(isNaN(v)){ fb.textContent='Escribe un número (puedes usar coma o punto).'; fb.className='feedback warn'; return; }
+      if(Math.abs(v-ans) <= tol){
+        state.solved[id]=true; save(); render();
+        fb.textContent='✅ ¡Correcto! '+(p.getAttribute('data-msg')||'');
+        fb.className='feedback ok';
+        p.classList.add('solved');
+        if(sol) sol.classList.add('show');
+        input.disabled=true; check.disabled=true;
+        check.textContent='✓ Resuelto';
+      } else {
+        fb.textContent='❌ Todavía no. Revisa: unidades, signos, qué te piden y si usaste la fórmula correcta.';
+        fb.className='feedback bad';
+      }
+    }
+    check.addEventListener('click', checkNow);
+    input.addEventListener('keydown', function(e){ if(e.key==='Enter') checkNow(); });
+    if(state.solved[id]){ p.classList.add('solved'); input.disabled=true; check.disabled=true; check.textContent='✓ Resuelto'; }
+  });
+
+  /* ---------- Quiz de alternativas ---------- */
+  quizes.forEach(function(q){
+    var id=q.getAttribute('data-id');
+    var opts=$$('.opt', q), ans=parseInt(q.getAttribute('data-answer'),10);
+    var ex=q.querySelector('.explain');
+    var wrongs=0;
+    opts.forEach(function(b, i){
+      b.addEventListener('click', function(){
+        if(q.dataset.done) return;
+        if(i===ans){
+          b.classList.add('correct');
+          opts.forEach(function(o){ o.disabled=true; });
+          q.dataset.done='1';
+          state.solved[id]=true; save(); render();
+          q.classList.add('solved');
+          if(ex) ex.classList.add('show');
+        } else {
+          b.classList.add('wrong'); b.disabled=true; wrongs++;
+          if(wrongs === opts.length-1){
+            q.dataset.done='1';
+            opts.forEach(function(o, j){ if(j===ans){ o.classList.add('correct'); } o.disabled=true; });
+            if(ex) ex.classList.add('show');
+          }
+        }
+      });
+    });
+  });
+
+  /* ---------- Pasos que se revelan ---------- */
+  $$('.steps').forEach(function(s){
+    var steps=$$('.step', s);
+    steps.forEach(function(st, i){
+      st.classList.add('hide');
+      var no=st.querySelector('.no');
+      if(no) no.textContent = (i+1);
+    });
+    var ctl=document.createElement('div'); ctl.className='stepctl';
+    var next=document.createElement('button'); next.type='button'; next.className='btn primary';
+    var all=document.createElement('button'); all.type='button'; all.className='btn ghost'; all.textContent='Mostrar todo';
+    var cnt=document.createElement('span'); cnt.className='stepcount';
+    ctl.appendChild(next); ctl.appendChild(all); ctl.appendChild(cnt);
+    s.appendChild(ctl);
+    var k=0;
+    function paint(){
+      cnt.textContent = k+' / '+steps.length;
+      next.disabled = (k>=steps.length);
+      next.textContent = (k>=steps.length) ? 'Listo ✓' : (k===0 ? 'Empezar ▸' : 'Siguiente paso ▸');
+    }
+    next.addEventListener('click', function(){
+      if(k<steps.length){ steps[k].classList.remove('hide'); k++; paint(); }
+    });
+    all.addEventListener('click', function(){
+      steps.forEach(function(st){ st.classList.remove('hide'); });
+      k=steps.length; paint();
+    });
+    paint();
+  });
+
+  /* ---------- Plan ---------- */
+  $$('.planitem input').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      if(!state.plan) state.plan={};
+      state.plan[cb.getAttribute('data-plan')]=cb.checked;
+      save();
+    });
+  });
+
+  /* ---------- Cuenta atrás al examen ---------- */
+  var target=new Date('2026-12-22T19:00:00-03:00').getTime();
+  function cd(){
+    var el=document.getElementById('countdown');
+    if(!el) return;
+    var ms=target-Date.now();
+    if(ms<=0){ el.textContent='¡Es la hora! 🍀'; return; }
+    var d=Math.floor(ms/86400000), h=Math.floor(ms%86400000/3600000), m=Math.floor(ms%3600000/60000);
+    el.textContent=(d>0 ? d+' d ' : '')+h+' h '+m+' min para la final';
+  }
+  cd(); setInterval(cd, 30000);
+
+  /* ---------- Timer del simulacro ---------- */
+  var timerEl=document.getElementById('timer');
+  var startBtn=document.getElementById('startTimer');
+  if(timerEl && startBtn){
+    var remain=25*60, tick=null;
+    function show(){
+      var mm=Math.floor(remain/60), ss=remain%60;
+      timerEl.textContent=(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss;
+    }
+    startBtn.addEventListener('click', function(){
+      if(tick) return;
+      startBtn.disabled=true; startBtn.textContent='⏱ Corriendo…';
+      var end=Date.now()+remain*1000;
+      tick=setInterval(function(){
+        remain=Math.max(0, Math.round((end-Date.now())/1000));
+        show();
+        if(remain<=0){ clearInterval(tick); tick=null; timerEl.textContent='00:00 — ¡lápiz abajo!'; }
+      }, 500);
+    });
+    show();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
