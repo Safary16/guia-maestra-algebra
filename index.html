@@ -225,7 +225,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <div class="kicker">Lo que dijo el profe en la clase 12 (martes 15-dic)</div>
     <h4 style="font-size:1.05rem;margin-top:4px">📋 Formato y cambios de la Prueba 2</h4>
     <ul class="small" style="margin:6px 0 0;padding-left:18px">
-      <li><b>La prueba 2 es el martes 29 de diciembre</b> (clase 12 [03:04]: «El 29 habíamos quedado… en dos semanas»). El <b>5 de enero</b> es la <b>recuperativa</b>.</li>
+      <li><b>La prueba 2 es el martes 29 de diciembre</b> (clase 12 [03:04]: «El 29 habíamos quedado… en dos semanas»). Originalmente estaba para el 22 (clase 11 [05:01]), se movió al 29. El <b>5 de enero</b> es la <b>recuperativa</b>.</li>
       <li><b>Se cancela el trabajo de modelamiento</b>. La nota final se calcula con <b>1/3 prueba 1 + 1/3 prueba 2 + 1/3 tareas</b>.</li>
       <li><b>La Tarea 2</b> se entrega <b>el día de la prueba</b> y cuenta como coeficiente 2.</li>
       <li>El profe anunció una <b>«clase final de ejercitación»</b> grabada (la sube al portal) — el 22-dic es la última clase. <b>Estén atentos al portal.</b></li>
@@ -569,6 +569,11 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
       <p class="small muted">Sirven los espacios de vectores, matrices y funciones (polinomiales, derivables…). Úsalos para justificar «este conjunto es un espacio vectorial».</p>
     </div>
     <div class="card concept">
+      <h4>Los números reales también son vectores <span class="tag">clase 11</span></h4>
+      <p class="simple">Un espacio vectorial no necesita «flechas»: los reales, las matrices e incluso las funciones pueden ser espacios vectoriales, si cumplen las 4 propiedades.</p>
+      <p class="small muted">El profe lo aclara en la clase 11 [22:17]: «en realidad sí son vectores». No te confíes: el objeto no importa, las propiedades sí.</p>
+    </div>
+    <div class="card concept">
       <h4>¿Por qué dos paralelos no son base? <span class="tag">clase 12</span></h4>
       <p class="simple">Multiplicar por un escalar solo alarga, achica o cambia el sentido; para cambiar la <b>dirección</b> hay que sumar un vector de otra dirección.</p>
       <p class="small muted">Combinando dos vectores paralelos nunca sales de la misma recta: no generan el plano. De ahí «independiente» = ninguno es combinación del otro. La base canónica de ℝ² son î = (1,0) y ĵ = (0,1) — esos de los que ya hablábamos sin saberlo.</p>
@@ -677,6 +682,14 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <p class="stmt">Con v = (2, 1, 2) y u = (−3, 2, 3): ¿cuánto mide la componente de v en la dirección de u? (v·û)</p>
     <div class="hint">û = u/|u|. Entonces v·û = (v·u)/|u| = 2/√22.</div>
     <div class="solution"><p>2/√22 ≈ <b>0,43</b>. Es la «sombra» de v sobre la dirección de u.</p></div>
+  </div>
+
+    <div class="problem" id="p-v8" data-id="v8" data-principle="vectores" data-answer="5" data-tol="0.02" data-unit="α">
+    <div class="phead"><span class="pid">V8 · combinación lineal (clase 11, planteo del profe)</span></div>
+    <p class="stmt">Escribe v = (6, −4) como combinación de u₁ = (1, −1) y u₂ = (1, 1): v = α·u₁ + β·u₂. ¿Cuánto vale α?</p>
+    <div class="hint">Sistema: α + β = 6 ; −α + β = −4.</div>
+    <div class="hint">Suma las dos ecuaciones: 2β = 2 → β = 1. Entonces α = 6 − β.</div>
+    <div class="solution"><p>α = <b>5</b>, β = 1. Comprobación: 5(1,−1) + 1(1,1) = (6,−4) ✓. (El profe planteó este ejercicio en la clase 11 [35:26] y la resolución la completamos nosotros.)</p></div>
   </div>
 
   <h3>Autochequeo rápido</h3>
@@ -1534,7 +1547,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
       <button type="button" class="btn primary" id="startTimer">⏱ Iniciar cuenta atrás (25:00)</button>
       <div id="timer">25:00</div>
     </div>
-    <p class="small muted">Marca el reloj, tapa los apuntes y no mires la solución hasta terminar. Responde con número (punto o coma).</p>
+    <p class="small muted">Marca el reloj, tapa los apuntes y no mires la solución hasta terminar. Responde con número (punto o coma).</p><div class="callout tip" style="margin:6px 0 0"><b>El consejo del profe</b> «No se confíen solo con estudiar leyendo. Lo más práctico que uno puede hacer en matemáticas y física es <b>resolver problemas</b>» (clase 11 [13:06]). Por eso este simulacro: hazlo con reloj, sin apuntes, y revisa.</div>
   </div>
 
   <div class="problem" id="p-sim1" data-id="sim1" data-principle="matrices" data-answer="-3" data-tol="0.1" data-unit="">
