@@ -574,6 +574,21 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
       <p class="small muted">El profe lo aclara en la clase 11 [22:17]: «en realidad sí son vectores». No te confíes: el objeto no importa, las propiedades sí.</p>
     </div>
     <div class="card concept">
+      <h4>El atajo del profe <span class="tag">clase 12</span></h4>
+      <p class="simple">En ℝⁿ, si tienes <b>n vectores</b> y son linealmente independientes, <b>ya son base</b> (no hay que verificar que generen).</p>
+      <p class="small muted">Clase 12 [47:05]: «si son linealmente independientes y tengo la misma cantidad que la dimensión, el conjunto es una base». El det ≠ 0 hace las dos verificaciones de golpe.</p>
+    </div>
+    <div class="card concept">
+      <h4>Ojo: LI no implica base <span class="tag">clase 12</span></h4>
+      <p class="simple">Dos vectores LI en ℝ³ son independientes pero <b>no generan</b> el espacio: quedan cortos. Y al revés: un conjunto generador puede ser dependiente (con sobrantes).</p>
+      <p class="small muted">Ejemplo del profe: {(1,1,1), (1,0,1)} en ℝ³: LI pero no llegan a todo ℝ³.</p>
+    </div>
+    <div class="card concept">
+      <h4>Dependencia lineal en el plano y el espacio <span class="tag">clase 12</span></h4>
+      <p class="simple">«Linealmente dependientes» tiene lectura geométrica directa:</p>
+      <p class="small">2 vectores en ℝ² dependientes → <b>están en la misma recta</b>.<br>3 vectores en ℝ³ dependientes → <b>están en el mismo plano</b>.<br>«Si yo quiero obtener un vector que salga de ese plano, no voy a poder».</p>
+    </div>
+    <div class="card concept">
       <h4>¿Por qué dos paralelos no son base? <span class="tag">clase 12</span></h4>
       <p class="simple">Multiplicar por un escalar solo alarga, achica o cambia el sentido; para cambiar la <b>dirección</b> hay que sumar un vector de otra dirección.</p>
       <p class="small muted">Combinando dos vectores paralelos nunca sales de la misma recta: no generan el plano. De ahí «independiente» = ninguno es combinación del otro. La base canónica de ℝ² son î = (1,0) y ĵ = (0,1) — esos de los que ya hablábamos sin saberlo.</p>
@@ -593,7 +608,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
       <li><b>Ángulo</b>: cos θ = (v·w)/(|v||w|) → θ = cos⁻¹(...). Con la calculadora en grados.</li>
       <li><b>Área</b>: calcula el cruz con el determinante (i, j, k) y divide su módulo por 2.</li>
       <li><b>Independencia</b>: arma la matriz con los vectores como columnas y calcula el determinante. Si es ≠ 0, son independientes (en ℝ³); si es 0, hay una combinación.</li>
-      <li><b>Coordenadas</b>: plantea c₁e₁ + c₂e₂ = v → 2 ecuaciones, 2 incógnitas.</li>
+      <li><b>Coordenadas</b>: plantea c₁e₁ + c₂e₂ = v → 2 ecuaciones, 2 incógnitas. Ojo: las coordenadas <b>dependen de la base</b>; sin subíndice se asume la canónica ([u]_B ≠ [u]_C es el mismo vector con otros números).</li>
     </ol>
   </div>
 
@@ -770,7 +785,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
       <h4>Determinante</h4>
       <p class="simple">Un número que dice si la matriz se puede invertir.</p>
       <div class="formula">det[[a,b],[c,d]] = ad − bc</div>
-      <p class="small muted">3×3: Sarrus o cofactores. det(AB) = det A · det B. <b>det ≠ 0 → invertible</b>.</p>
+      <p class="small muted">3×3: Sarrus o cofactores. det(AB) = det A · det B. <b>det ≠ 0 → invertible</b> (el valor no importa, solo que sea distinto de cero — clase 12 [11:25]).</p>
     </div>
     <div class="card concept">
       <h4>Matriz inversa</h4>
