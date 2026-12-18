@@ -545,6 +545,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
       <p class="simple">Mide cuánto se parecen dos vectores: positivo, cero (perpendiculares) o negativo.</p>
       <div class="formula">v·w = v<sub>x</sub>w<sub>x</sub> + v<sub>y</sub>w<sub>y</sub> + v<sub>z</sub>w<sub>z</sub></div>
       <div class="formula">cos θ = (v·w)/(|v|·|w|)</div>
+      <p class="small muted">v·v = |v|² · u·v = 0 ⇔ u ⊥ v · la componente de v en la dirección de u es v·û</p>
     </div>
     <div class="card concept">
       <h4>Producto cruz <span class="tag">da un vector</span></h4>
@@ -612,6 +613,15 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <div class="step answer"><div class="no"></div><div class="body"><p>|(−16,−1,−21)| = √(256+1+441) = √698 ≈ 26,42 → Área = 26,42/2 ≈ <b>13,2</b>.</p></div></div>
   </div>
 
+    <h3>Ejemplo resuelto · Ángulo entre dos vectores (clase 8)</h3>
+  <p class="small muted">v = (2, 1, 2), u = (−3, 2, 3). El profe lo resolvió en la clase 8 y es el patrón de la guía.</p>
+  <div class="steps">
+    <div class="hdr">🧮 Paso a paso</div>
+    <div class="step"><div class="no"></div><div class="body"><p>Producto punto: v·u = 2(−3) + 1(2) + 2(3) = −6 + 2 + 6 = <b>2</b>.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>Módulos: |v| = √(4+1+4) = √9 = <b>3</b>; &nbsp; |u| = √(9+4+9) = <b>√22 ≈ 4,69</b>.</p></div></div>
+    <div class="step"><div class="no"></div><div class="body"><p>cos θ = 2 / (3·√22) ≈ 0,142 → θ = cos⁻¹(0,142) ≈ <b>81,8°</b>. Positivo y cercano a 90°: casi perpendiculares.</p></div></div>
+  </div>
+
   <h3>Ahora te toca a ti</h3>
 
   <div class="problem" id="p-v1" data-id="v1" data-principle="vectores" data-answer="7" data-tol="0.1" data-unit="">
@@ -654,6 +664,21 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <div class="solution"><p>c₁ = <b>3</b> (y c₂ = 1). Comprobación: 3(1,1) + 1(1,−1) = (4,2) ✓.</p></div>
   </div>
 
+    <div class="problem" id="p-v6" data-id="v6" data-principle="vectores" data-answer="81.8" data-tol="1.5" data-unit="°">
+    <div class="phead"><span class="pid">V6 · ángulo (clase 8)</span></div>
+    <p class="stmt">Calcula el ángulo entre v = (2, 1, 2) y u = (−3, 2, 3).</p>
+    <div class="hint">v·u = 2(−3) + 1(2) + 2(3) = 2.</div>
+    <div class="hint">|v| = 3; |u| = √22. cos θ = 2/(3√22).</div>
+    <div class="solution"><p>θ = cos⁻¹(0,142) ≈ <b>81,8°</b>.</p></div>
+  </div>
+
+  <div class="problem" id="p-v7" data-id="v7" data-principle="vectores" data-answer="0.426" data-tol="0.02" data-unit="">
+    <div class="phead"><span class="pid">V7 · proyección (clase 8)</span></div>
+    <p class="stmt">Con v = (2, 1, 2) y u = (−3, 2, 3): ¿cuánto mide la componente de v en la dirección de u? (v·û)</p>
+    <div class="hint">û = u/|u|. Entonces v·û = (v·u)/|u| = 2/√22.</div>
+    <div class="solution"><p>2/√22 ≈ <b>0,43</b>. Es la «sombra» de v sobre la dirección de u.</p></div>
+  </div>
+
   <h3>Autochequeo rápido</h3>
   <div class="quiz" data-id="qz3" data-answer="1">
     <p class="qtext">Si u·v = 0 (y u, v ≠ 0), ¿qué se cumple?</p>
@@ -675,6 +700,28 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <button class="opt">Sumados dan cero.</button>
     <button class="opt">Tienen todos el mismo módulo.</button>
     <p class="explain">det ≠ 0 ⇔ columnas linealmente independientes ⇔ generan ℝ³. Ese es el criterio del PPT y de los propuestos S5.</p>
+  </div>
+
+    <div class="quiz" data-id="qz15" data-answer="2">
+    <p class="qtext">¿Cuánto vale √(9 + 16)?</p>
+    <button class="opt">3 + 4 = 7</button>
+    <button class="opt">12</button>
+    <button class="opt">5</button>
+    <p class="explain">√25 = 5. ¡Ojo! √(a+b) ≠ √a + √b (solo √(ab) = √a·√b). El profe avisó que esta trampa entra en las pruebas.</p>
+  </div>
+  <div class="quiz" data-id="qz16" data-answer="1">
+    <p class="qtext">¿Cuánto vale (a + b)²?</p>
+    <button class="opt">a² + b²</button>
+    <button class="opt">a² + 2ab + b²</button>
+    <button class="opt">a² − 2ab + b²</button>
+    <p class="explain">(a+b)² = a² + 2ab + b². Olvidar el término cruzado 2ab es uno de los errores que el profe dijo ver seguido.</p>
+  </div>
+  <div class="quiz" data-id="qz17" data-answer="0">
+    <p class="qtext">¿Cuánto vale −10² (sin paréntesis)?</p>
+    <button class="opt">−100</button>
+    <button class="opt">100</button>
+    <button class="opt">0</button>
+    <p class="explain">−10² = −(10²) = −100. En cambio (−10)² = 100. En la calculadora o software esto cambia el resultado sin que te des cuenta (clase 8).</p>
   </div>
 
   <details class="feyn"><summary>🔬 Profundiza: ¿por qué el producto punto da el ángulo?</summary><p>Descompón v en dos partes: una en la dirección de u y otra perpendicular. La parte en la dirección de u mide |v|·cos θ (la proyección). Multiplica esa proyección por |u|: eso es u·v = |u||v|cos θ. Si son perpendiculares la proyección es 0; si son paralelos, |u||v|. Sale de la ley del coseno aplicada al triángulo de lados u, v y v−u.</p></details>
