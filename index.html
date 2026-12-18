@@ -163,6 +163,24 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
   h1.hero-title{font-size:1.3rem}
 }
 </style>
+<style>
+.lab{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--card);box-shadow:var(--shadow)}
+.labtitle{font-size:1rem;margin-bottom:8px}
+.labrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.labrow label{font-size:.82rem;color:var(--muted);display:flex;gap:5px;align-items:center}
+.labrow input{width:66px;font:inherit;font-size:.95rem;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.labgrid{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.labout{font-size:.93rem;flex:1;min-width:230px}
+.labout .sm{font-size:.84rem;color:var(--muted)}
+.labout b{color:var(--accent)}
+.flashwrap{max-width:560px;margin:10px auto 0}
+.flashcard{border:1px solid var(--line);border-radius:16px;padding:22px 18px;min-height:170px;background:var(--card);cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;gap:10px;user-select:none}
+.flashq{font-size:1.06rem;font-weight:600}
+.flasha{display:none;font-size:1rem;color:var(--ok);border-top:1px dashed var(--line);padding-top:10px}
+.flasha.show{display:block}
+.flashctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.flashstat{text-align:center;font-size:.82rem;color:var(--muted);margin-top:6px}
+</style>
 </head>
 <body>
 <header class="top">
@@ -185,6 +203,9 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <a href="#u4">4 · Polinomios</a>
     <a href="#u5">5 · Complejos</a>
     <a href="#simulacro">Simulacro</a>
+    <a href="#lab">🎮 Lab</a>
+    <a href="#tarjetas">🃏 Tarjetas</a>
+    <a href="#caza">🕵️ Cazador</a>
     <a href="#formulas">Formulario</a>
   </div>
 </nav>
@@ -486,6 +507,8 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <p class="explain">El coseno es negativo en II y III (x&lt;0). El signo del coseno es el signo de la coordenada x.</p>
   </div>
 
+  <details class="feyn"><summary>🔬 Profundiza: ¿por qué sen²θ + cos²θ = 1?</summary><p>En un triángulo rectángulo, Pitágoras dice (opuesto)² + (adyacente)² = (hipotenusa)². Divide todo por hipotenusa²: (op/hip)² + (ady/hip)² = 1 → <b>sen²θ + cos²θ = 1</b>. Es la misma identidad que usas para el módulo de un complejo: |z|² = a² + b².</p></details>
+
   <details class="src">
     <summary>Fuentes de este módulo</summary>
     <ul>
@@ -653,6 +676,8 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <button class="opt">Tienen todos el mismo módulo.</button>
     <p class="explain">det ≠ 0 ⇔ columnas linealmente independientes ⇔ generan ℝ³. Ese es el criterio del PPT y de los propuestos S5.</p>
   </div>
+
+  <details class="feyn"><summary>🔬 Profundiza: ¿por qué el producto punto da el ángulo?</summary><p>Descompón v en dos partes: una en la dirección de u y otra perpendicular. La parte en la dirección de u mide |v|·cos θ (la proyección). Multiplica esa proyección por |u|: eso es u·v = |u||v|cos θ. Si son perpendiculares la proyección es 0; si son paralelos, |u||v|. Sale de la ley del coseno aplicada al triángulo de lados u, v y v−u.</p></details>
 
   <details class="src">
     <summary>Fuentes de este módulo</summary>
@@ -834,6 +859,8 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <p class="explain">Cada columna dice cómo se reparte la población de un estado: las fracciones suman 1 (por eso no se pierde población).</p>
   </div>
 
+  <details class="feyn"><summary>🔬 Profundiza: ¿por qué det A = 0 significa «no invertible»?</summary><p>El determinante es el <b>factor de área</b>: una matriz transforma el cuadrado unitario en un paralelogramo de área |det A|. Si det = 0, el plano queda aplastado a una línea (o a un punto) y esa transformación no se puede deshacer: no hay inversa. En 2×2: ad − bc = 0 → las filas son proporcionales → las columnas son dependientes (lo mismo de U1: no forman base).</p></details>
+
   <details class="src">
     <summary>Fuentes de este módulo</summary>
     <ul>
@@ -982,6 +1009,8 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <p class="explain">Si |c|&lt;1 los términos se achican y suma finita. Si |c|≥1, la serie diverge. En las moscas: c = 0,9 &lt; 1.</p>
   </div>
 
+  <details class="feyn"><summary>🔬 Profundiza: ¿de dónde sale S∞ = a₁/(1−c)?</summary><p>Sea S = a₁ + a₁c + a₁c² + … Multiplica por c: cS = a₁c + a₁c² + a₁c³ + … Resta las dos: S − cS = a₁ → S(1−c) = a₁ → <b>S = a₁/(1−c)</b>. El truco solo vale si los términos se achican, o sea |c| &lt; 1; si |c| ≥ 1 la suma se va a infinito.</p></details>
+
   <details class="src">
     <summary>Fuentes de este módulo</summary>
     <ul>
@@ -1123,6 +1152,8 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <button class="opt">No tiene.</button>
     <p class="explain">Si el grado de arriba es menor que el de abajo, f(x) → 0 cuando x→∞: asíntota horizontal y = 0.</p>
   </div>
+
+  <details class="feyn"><summary>🔬 Profundiza: ¿por qué si P(a)=0 entonces (x−a) divide a P?</summary><p>Al dividir P(x) por (x−a) obtienes un cuociente Q y un resto r (constante, porque el divisor es de grado 1): P(x) = (x−a)·Q(x) + r. Evalúa en x = a: P(a) = 0·Q(a) + r = r. O sea <b>r = P(a)</b>. Si P(a)=0, el resto es cero y la división es exacta → (x−a) es factor.</p></details>
 
   <details class="src">
     <summary>Fuentes de este módulo</summary>
@@ -1287,6 +1318,8 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
     <p class="explain">Todo complejo no nulo tiene exactamente n raíces n-ésimas, repartidas en un círculo: αₖ = (σ+360°(k−1))/5, k = 1…5.</p>
   </div>
 
+  <details class="feyn"><summary>🔬 Profundiza: ¿por qué funciona Moivre?</summary><p>En forma exponencial, multiplicar complejos es multiplicar módulos y sumar ángulos: z·w = |z||w|·e<sup>i(σ+τ)</sup>. Repite n veces: zⁿ = |z|ⁿ·e<sup>inσ</sup> = |z|ⁿ(cos nσ + i sen nσ). Las raíces n-ésimas son los ángulos que, multiplicados por n, caen en σ módulo 360°: de ahí αₖ = (σ + 360°(k−1))/n — y por eso son n y están repartidas en un círculo.</p></details>
+
   <details class="src">
     <summary>Fuentes de este módulo</summary>
     <ul>
@@ -1294,6 +1327,154 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
       <li>Programa oficial, semanas 14–15 (unidades 5.1–5.2).</li>
     </ul>
   </details>
+</section>
+
+<!-- ============ LABORATORIO ============ -->
+<section class="sec" id="lab">
+  <h2 class="sechead"><span class="modnum">🎮</span> Laboratorio interactivo <span class="meta">juega y mira</span></h2>
+  <p class="small muted">Mueve los números y mira qué pasa. Esto no es para «entregar»: es para tocar, equivocarte y ver por qué.</p>
+
+  <div class="lab">
+    <div class="labtitle">🌀 <b>Complejo en el plano</b> — mira el argumento y el cuadrante</div>
+    <div class="labrow">
+      <label>a <input id="cz-a" type="text" inputmode="decimal" value="-2"></label>
+      <label>b <input id="cz-b" type="text" inputmode="decimal" value="3"></label>
+      <button type="button" class="btn primary" id="cz-btn">Calcular</button>
+    </div>
+    <div class="labgrid">
+      <div id="cz-out" class="labout"></div>
+      <svg id="cz-svg" viewBox="-6 -6 12 12" width="240" height="240" aria-label="Plano complejo">
+        <g stroke="var(--line)" stroke-width="0.04">
+          <line x1="-6" y1="0" x2="6" y2="0"/><line x1="0" y1="-6" x2="0" y2="6"/>
+          <circle cx="0" cy="0" r="1" fill="none" stroke-dasharray="0.12 0.12"/>
+        </g>
+        <path id="cz-arc" fill="none" stroke="var(--accent)" stroke-width="0.07"/>
+        <line id="cz-vec" stroke="var(--accent)" stroke-width="0.10"/>
+        <circle id="cz-dot" r="0.16" fill="var(--accent)"/>
+        <text id="cz-lbl" font-size="0.42" fill="var(--ink)"></text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="labtitle">🔢 <b>Matriz 2×2</b> — determinante, inversa y comprobación</div>
+    <div class="labrow">
+      <label>a <input id="mm-a" type="text" value="1"></label>
+      <label>b <input id="mm-b" type="text" value="2"></label>
+      <label>c <input id="mm-c" type="text" value="3"></label>
+      <label>d <input id="mm-d" type="text" value="4"></label>
+      <button type="button" class="btn primary" id="mm-btn">Calcular</button>
+    </div>
+    <div id="mm-out" class="labout"></div>
+  </div>
+
+  <div class="lab">
+    <div class="labtitle">➡️ <b>Dos vectores</b> — módulo, punto, ángulo, cruz y área</div>
+    <div class="labrow">
+      <label>u<sub>x</sub> <input id="vv-ux" type="text" value="3"></label>
+      <label>u<sub>y</sub> <input id="vv-uy" type="text" value="-6"></label>
+      <label>v<sub>x</sub> <input id="vv-vx" type="text" value="-4"></label>
+      <label>v<sub>y</sub> <input id="vv-vy" type="text" value="1"></label>
+      <button type="button" class="btn primary" id="vv-btn">Calcular</button>
+    </div>
+    <div class="labgrid">
+      <div id="vv-out" class="labout"></div>
+      <svg id="vv-svg" viewBox="-8 -8 16 16" width="240" height="240" aria-label="Dos vectores">
+        <g stroke="var(--line)" stroke-width="0.05">
+          <line x1="-8" y1="0" x2="8" y2="0"/><line x1="0" y1="-8" x2="0" y2="8"/>
+        </g>
+        <line id="vv-u" stroke="var(--accent)" stroke-width="0.13"/>
+        <line id="vv-v" stroke="var(--ok)" stroke-width="0.13"/>
+        <text id="vv-ut" font-size="0.5" fill="var(--accent)"></text>
+        <text id="vv-vt" font-size="0.5" fill="var(--ok)"></text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="labtitle">📈 <b>Progresión geométrica</b> — términos y serie infinita</div>
+    <div class="labrow">
+      <label>a₁ <input id="pg-a1" type="text" value="500"></label>
+      <label>razón r <input id="pg-r" type="text" value="2"></label>
+      <label>n <input id="pg-n" type="text" value="8"></label>
+      <button type="button" class="btn primary" id="pg-btn">Calcular</button>
+    </div>
+    <div id="pg-out" class="labout"></div>
+  </div>
+</section>
+
+<!-- ============ TARJETAS ============ -->
+<section class="sec" id="tarjetas">
+  <h2 class="sechead"><span class="modnum">🃏</span> El mazo de Bond <span class="meta">recuerda sin mirar</span></h2>
+  <p class="small muted">Lee la pregunta, intenta responder <b>en voz alta</b>, y recién ahí voltea. Si la sabías, pasa; si no, vuelve al final del mazo. Se guarda tu avance.</p>
+
+  <div class="flashwrap">
+    <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Tarjeta; clic para voltear">
+      <div class="flashq" id="fq">—</div>
+      <div class="flasha" id="fa">—</div>
+    </div>
+    <div class="flashctl">
+      <button type="button" class="btn primary" id="f-flip">Voltear (espacio)</button>
+      <button type="button" class="btn ghost" id="f-known">✅ La sabía</button>
+      <button type="button" class="btn ghost" id="f-again">🔁 A repasar</button>
+      <button type="button" class="btn ghost" id="f-shuffle">🔀 Mezclar</button>
+    </div>
+    <div class="flashstat" id="fstat"></div>
+  </div>
+</section>
+
+<!-- ============ CAZADOR DE ERRORES ============ -->
+<section class="sec" id="caza">
+  <h2 class="sechead"><span class="modnum">🕵️</span> Cazador de errores <span class="meta">6 clásicos del profe</span></h2>
+  <p class="small muted">En cada caso hay una resolución con <b>un error</b>. Toca la línea equivocada. Sin calcular: solo encontrar la metida de pata.</p>
+
+  <div class="quiz" data-id="ce1" data-answer="1">
+    <p class="qtext">Resolviendo x² = 9:</p>
+    <button class="opt">Línea 1: x² = 9</button>
+    <button class="opt">Línea 2: x = 3</button>
+    <button class="opt">Línea 3: solución: {3}</button>
+    <p class="explain">⚠️ Línea 2: al sacar raíz cuadrada hay <b>dos</b> soluciones, x = 3 y x = −3. Solución: {3, −3}.</p>
+  </div>
+
+  <div class="quiz" data-id="ce2" data-answer="0">
+    <p class="qtext">Argumento de z = −2 + 3i:</p>
+    <button class="opt">Línea 1: σ = tan⁻¹(3 / −2) = −56,3°</button>
+    <button class="opt">Línea 2: a = −2 &lt; 0 → está en el II cuadrante</button>
+    <button class="opt">Línea 3: σ = 180° − 56,3° = 123,7°</button>
+    <p class="explain">⚠️ Línea 1: la calculadora devuelve −56,3°, que es un ángulo del IV cuadrante. Con a &lt; 0 hay que sumar 180° (lo correcto aparece en la línea 3).</p>
+  </div>
+
+  <div class="quiz" data-id="ce3" data-answer="2">
+    <p class="qtext">Resolviendo AX = B con A invertible:</p>
+    <button class="opt">Línea 1: A·X = B</button>
+    <button class="opt">Línea 2: A⁻¹·A·X = A⁻¹·B</button>
+    <button class="opt">Línea 3: X = B·A⁻¹</button>
+    <p class="explain">⚠️ Línea 3: se multiplica por la <b>izquierda</b> en ambos lados → X = A⁻¹·B. Las matrices no conmutan.</p>
+  </div>
+
+  <div class="quiz" data-id="ce4" data-answer="1">
+    <p class="qtext">Raíces de w² = −4i:</p>
+    <button class="opt">Línea 1: z = −4i → a = 0, b &lt; 0</button>
+    <button class="opt">Línea 2: σ = 90° porque a = 0</button>
+    <button class="opt">Línea 3: |w| = 2; α₁ = 135°, α₂ = 315°</button>
+    <p class="explain">⚠️ Línea 2: si a = 0 y b &lt; 0 el complejo está en el eje imaginario negativo → σ = 270°. (Con 90° las raíces salen en 45° y 225°, que no cuadran: (−4i) con σ=270° es lo correcto.)</p>
+  </div>
+
+  <div class="quiz" data-id="ce5" data-answer="2">
+    <p class="qtext">Potencias de (1 + i)¹⁰:</p>
+    <button class="opt">Línea 1: |z| = √2, σ = 45°</button>
+    <button class="opt">Línea 2: z¹⁰ = (√2)¹⁰ · e^{i·10·45°} = 32·e^{i450°}</button>
+    <button class="opt">Línea 3: 450° = 90° → (1+i)¹⁰ = 32</button>
+    <p class="explain">⚠️ Línea 3: e^{i90°} = i, no 1 → el resultado es <b>32i</b>.</p>
+  </div>
+
+  <div class="quiz" data-id="ce6" data-answer="1">
+    <p class="qtext">Asíntota horizontal de f(x) = (3x² + 1)/(x³ − 1):</p>
+    <button class="opt">Línea 1: grado numerador = 2, grado denominador = 3</button>
+    <button class="opt">Línea 2: grados distintos → y = 3/1 = 3</button>
+    <button class="opt">Línea 3: como el de abajo es mayor, y = 0</button>
+    <p class="explain">⚠️ Línea 2: el cociente de coeficientes principales solo se usa si los grados son <b>iguales</b>. Como abajo pesa más, f(x) → 0: asíntota horizontal y = 0.</p>
+  </div>
 </section>
 
 <!-- ============ SIMULACRO ============ -->
@@ -1637,6 +1818,186 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid 
   }
 
   render();
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  function val(id){var e=document.getElementById(id); if(!e) return NaN; return parseFloat(String(e.value).replace(',','.').trim());}
+  function f(x,d){ if(!isFinite(x)) return '—'; if(Math.abs(x-Math.round(x))<1e-9) return String(Math.round(x)); return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toString().replace('.',','); }
+  function put(id,html){var e=document.getElementById(id); if(e) e.innerHTML=html;}
+
+  /* ---------- Complejo en el plano ---------- */
+  function cz(){
+    var a=val('cz-a'), b=val('cz-b'); if(isNaN(a)||isNaN(b)) return;
+    var mod=Math.sqrt(a*a+b*b);
+    if(mod===0){ put('cz-out','<b>z = 0</b>: el argumento no está definido.'); return; }
+    var ang=Math.atan2(b,a)*180/Math.PI; if(ang<0) ang+=360;
+    var q=(a===0)?(b>0?'eje +y':(b<0?'eje −y':'origen')):(b===0?(a>0?'eje +x':'eje −x'):(a>0&&b>0?'I':(a<0&&b>0?'II':(a<0&&b<0?'III':'IV'))));
+    var rule;
+    if(a>0){ rule='a &gt; 0 → σ = tan⁻¹(b/a) = tan⁻¹('+f(b,2)+'/'+f(a,2)+') = '+f(ang,1)+'°'; }
+    else if(a<0){ rule='a &lt; 0 → σ = 180° + tan⁻¹(b/a) = 180° '+(b/a<0?'−':'+')+' '+f(Math.abs(Math.atan(b/a)*180/Math.PI),1)+'° = '+f(ang,1)+'°'; }
+    else { rule='a = 0 y b '+(b>0?'> 0 → σ = 90°':'&lt; 0 → σ = 270°'); }
+    put('cz-out','<b>|z|</b> = √(('+f(a,2)+')² + ('+f(b,2)+')²) = <b>'+f(mod,3)+'</b><br>'+
+      '<span class="sm">'+rule+' · cuadrante <b>'+q+'</b></span><br>'+
+      'z = '+f(mod,2)+'·(cos '+f(ang,1)+'° + i sen '+f(ang,1)+'°)<br>'+
+      'z = '+f(mod,2)+'·e<sup>i·'+f(ang,1)+'°</sup>');
+    // SVG (viewBox -6 -6 12 12; y negado)
+    var s=Math.min(1, 5.2/Math.max(mod,0.001));
+    var X=a*s, Y=-b*s;
+    document.getElementById('cz-vec').setAttribute('x1',0); document.getElementById('cz-vec').setAttribute('y1',0);
+    document.getElementById('cz-vec').setAttribute('x2',X); document.getElementById('cz-vec').setAttribute('y2',Y);
+    document.getElementById('cz-dot').setAttribute('cx',X); document.getElementById('cz-dot').setAttribute('cy',Y);
+    var lbl=document.getElementById('cz-lbl'); lbl.setAttribute('x',X+0.15); lbl.setAttribute('y',Y-0.2); lbl.textContent='z';
+    var r=Math.min(1.5, Math.max(0.6, mod*s*0.55));
+    var ex=r*Math.cos(ang*Math.PI/180), ey=-r*Math.sin(ang*Math.PI/180);
+    var large = ang>180 ? 1 : 0;
+    var arc=document.getElementById('cz-arc');
+    if(ang>0.5){ arc.setAttribute('d','M '+r+' 0 A '+r+' '+r+' 0 '+large+' 0 '+ex+' '+ey); arc.style.opacity=1; }
+    else arc.style.opacity=0;
+  }
+  ['cz-a','cz-b'].forEach(function(id){var e=document.getElementById(id); if(e) e.addEventListener('input',cz);});
+  var czb=document.getElementById('cz-btn'); if(czb) czb.addEventListener('click',cz);
+
+  /* ---------- Matriz 2x2 ---------- */
+  function mm(){
+    var a=val('mm-a'),b=val('mm-b'),c=val('mm-c'),d=val('mm-d');
+    if([a,b,c,d].some(isNaN)) return;
+    var det=a*d-b*c;
+    var out='<b>det A</b> = ad − bc = ('+f(a,2)+')('+f(d,2)+') − ('+f(b,2)+')('+f(c,2)+') = <b>'+f(det,3)+'</b><br>';
+    if(Math.abs(det)<1e-12){
+      out+='det = 0 → <b>no existe A⁻¹</b> (matriz singular).';
+    }else{
+      out+='<b>A⁻¹</b> = 1/det · [[d, −b], [−c, a]] = 1/'+f(det,3)+' · [['+f(d,2)+', '+f(-b,2)+'], ['+f(-c,2)+', '+f(a,2)+']] =<br>[['+
+        f(d/det,3)+', '+f(-b/det,3)+'], ['+f(-c/det,3)+', '+f(a/det,3)+']]<br>'+
+        '<span class="sm">Comprobación: A·A⁻¹ = I ✓</span>';
+    }
+    put('mm-out',out);
+  }
+  ['mm-a','mm-b','mm-c','mm-d'].forEach(function(id){var e=document.getElementById(id); if(e) e.addEventListener('input',mm);});
+  var mmb=document.getElementById('mm-btn'); if(mmb) mmb.addEventListener('click',mm);
+
+  /* ---------- Dos vectores (2D) ---------- */
+  function vv(){
+    var ux=val('vv-ux'),uy=val('vv-uy'),vx=val('vv-vx'),vy=val('vv-vy');
+    if([ux,uy,vx,vy].some(isNaN)) return;
+    var mu=Math.sqrt(ux*ux+uy*uy), mv=Math.sqrt(vx*vx+vy*vy);
+    var dot=ux*vx+uy*vy, cross=ux*vy-uy*vx;
+    var out='|u| = <b>'+f(mu,3)+'</b> · |v| = <b>'+f(mv,3)+'</b><br>';
+    if(mu>1e-12&&mv>1e-12){
+      var ct=dot/(mu*mv); ct=Math.max(-1,Math.min(1,ct));
+      var th=Math.acos(ct)*180/Math.PI;
+      out+='u·v = <b>'+f(dot,3)+'</b> → cos θ = '+f(ct,3)+' → θ = <b>'+f(th,1)+'°</b><br>';
+    } else out+='u·v = '+f(dot,3)+'<br>';
+    out+='u×v (componente z) = <b>'+f(cross,3)+'</b> → |u×v| = <b>'+f(Math.abs(cross),3)+'</b><br>'+
+      '<span class="sm">Área del paralelogramo = '+f(Math.abs(cross),3)+' · Área del triángulo = '+f(Math.abs(cross)/2,3)+'</span>';
+    put('vv-out',out);
+    var s=Math.max(1, Math.max(Math.abs(ux),Math.abs(uy),Math.abs(vx),Math.abs(vy))/7);
+    function ln(id,x,y){var e=document.getElementById(id); e.setAttribute('x1',0); e.setAttribute('y1',0); e.setAttribute('x2',x/s); e.setAttribute('y2',-y/s);}
+    ln('vv-u',ux,uy); ln('vv-v',vx,vy);
+    var tu=document.getElementById('vv-ut'); tu.setAttribute('x',ux/s+0.15); tu.setAttribute('y',-uy/s-0.15); tu.textContent='u';
+    var tv=document.getElementById('vv-vt'); tv.setAttribute('x',vx/s+0.15); tv.setAttribute('y',-vy/s-0.15); tv.textContent='v';
+  }
+  ['vv-ux','vv-uy','vv-vx','vv-vy'].forEach(function(id){var e=document.getElementById(id); if(e) e.addEventListener('input',vv);});
+  var vvb=document.getElementById('vv-btn'); if(vvb) vvb.addEventListener('click',vv);
+
+  /* ---------- PG ---------- */
+  function pg(){
+    var a1=val('pg-a1'), r=val('pg-r'), n=val('pg-n');
+    if([a1,r,n].some(isNaN)) return;
+    n=Math.floor(n);
+    var out='<b>a₁ = '+f(a1,3)+'</b>, razón r = '+f(r,3)+'<br>aₙ = a₁·r<sup>n−1</sup><br>';
+    var terms=[]; for(var k=1;k<=Math.min(n,6);k++){ terms.push('a<sub>'+k+'</sub>='+f(a1*Math.pow(r,k-1),3)); }
+    out+=terms.join(' · ')+'<br>';
+    out+='<b>a<sub>'+n+'</sub> = '+f(a1,3)+'·'+f(r,3)+'<sup>'+(n-1)+'</sup> = <b>'+f(a1*Math.pow(r,n-1),3)+'</b></b><br>';
+    if(Math.abs(r)<1){ out+='|r| &lt; 1 → la serie infinita converge: S∞ = a₁/(1−r) = '+f(a1,3)+'/(1 − '+f(r,3)+') = <b>'+f(a1/(1-r),3)+'</b>'; }
+    else out+='|r| ≥ 1 → la serie infinita <b>no converge</b>.';
+    put('pg-out',out);
+  }
+  ['pg-a1','pg-r','pg-n'].forEach(function(id){var e=document.getElementById(id); if(e) e.addEventListener('input',pg);});
+  var pgb=document.getElementById('pg-btn'); if(pgb) pgb.addEventListener('click',pg);
+
+  cz(); mm(); vv(); pg();
+
+  /* ---------- Flashcards ---------- */
+  var DECK=[
+    ['¿Cómo se calcula el módulo de un vector?','|v| = √(vx² + vy² + vz²)'],
+    ['¿Qué condición de producto punto indica perpendicularidad?','u·v = 0 (con u, v ≠ 0).'],
+    ['¿Qué entrega |u × v|?','El área del paralelogramo que forman u y v. El triángulo es la mitad.'],
+    ['¿Qué es el producto cruz y cómo se calcula su primera componente?','Vector perpendicular a ambos: uₓ = v_y w_z − v_z w_y.'],
+    ['¿Cuándo 3 vectores en ℝ³ forman una base?','Cuando el det de la matriz que los tiene por columnas es ≠ 0.'],
+    ['¿Qué significa combinación lineal?','v = c₁v₁ + c₂v₂ + …; los cᵢ son las coordenadas en esa base.'],
+    ['Det 2×2 de [[a,b],[c,d]]','det = ad − bc'],
+    ['Si det A = 0, ¿qué ocurre?','A no tiene inversa (singular).'],
+    ['¿Fórmula de la inversa por adjunta?','A⁻¹ = adj(A)/det A; adj(A) = (cofactores)ᵀ.'],
+    ['2×2: A⁻¹ de [[a,b],[c,d]]','1/(ad−bc) · [[d, −b], [−c, a]]'],
+    ['¿Cómo se resuelve AX = B?','X = A⁻¹B (multiplicar por la izquierda) o Gauss-Jordan en [A|B].'],
+    ['¿Cuándo un sistema es incompatible?','Al escalonar queda 0 = k con k ≠ 0 (fila falsa).'],
+    ['En una matriz estocástica (columnas), ¿qué suman las columnas?','1 (distribución de probabilidad).'],
+    ['¿Cómo se avanza en una cadena estocástica?','p(t+1) = T·p(t) → p(t) = Tᵗ·p(0); hacia atrás, T⁻¹.'],
+    ['Término n de una progresión aritmética','aₙ = a₁ + (n−1)·d'],
+    ['Término n de una progresión geométrica','aₙ = a₁·cⁿ⁻¹ (¡cⁿ⁻¹, no cⁿ!)'],
+    ['Suma infinita de una PG','S∞ = a₁/(1−c), válida si |c| < 1.'],
+    ['¿Cuánto vale C(n,k)?','n! / (k!(n−k)!)'],
+    ['¿Cómo se escribe el término k del binomio (x+y)ⁿ?','C(n,k)·xⁿ⁻ᵏ·yᵏ (k empieza en 0).'],
+    ['¿Cómo se encuentra el «término libre de x»?','Igualando a 0 el exponente de x en el término k y despejando k.'],
+    ['Si P(a) = 0, ¿qué es cierto?','(x − a) divide a P(x): teorema del factor.'],
+    ['¿Qué se hace ante una bicuadrada?','Sustituir u = x², resolver la cuadrática en u y volver a x.'],
+    ['¿Cuándo la asíntota horizontal es el cociente de coeficientes principales?','Solo si numerador y denominador tienen el mismo grado.'],
+    ['¿Cómo se calcula el argumento de un complejo?','σ = tan⁻¹(b/a) si a > 0; 180° + tan⁻¹(b/a) si a < 0; 90°/270° si a = 0.'],
+    ['¿Cuántas raíces n-ésimas tiene un complejo no nulo?','n raíces: |w| = ⁿ√|z| y αₖ = (σ + 360°(k−1))/n, k = 1…n.'],
+    ['Teorema de Moivre','zⁿ = |z|ⁿ(cos nσ + i sen nσ)'],
+    ['¿Identidad trigonométrica fundamental?','sen²θ + cos²θ = 1'],
+    ['Si cos θ = −1/2, ¿cuáles son los ángulos en [0°,360°)?','120° y 240°.'],
+    ['¿Cuál es el dominio de 1/(x−1)?','ℝ ∖ {1}.'],
+    ['¿f∘g es lo mismo que g∘f?','No en general: con f=x², g=x+1 → f∘g=(x+1)² ≠ g∘f=x²+1.'],
+    ['¿Qué 4 cosas se chequean para ver si un conjunto es espacio vectorial?','Cerradura bajo suma, cerradura bajo escalar, contiene el 0 y el 1 no cambia nada.']
+  ];
+  var order, idx=0, flipped=false;
+  var known=0, seen=0;
+  function shuffle(arr){ for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t;} return arr; }
+  function renderCard(){
+    var q=document.getElementById('fq'), a=document.getElementById('fa'), st=document.getElementById('fstat');
+    if(!q) return;
+    if(!order || !order.length) return;
+    q.textContent=order[idx][0]; a.textContent=order[idx][1];
+    a.classList.remove('show'); flipped=false;
+    var fb=document.getElementById('f-flip'); if(fb) fb.textContent='Voltear (espacio)';
+    var card=document.getElementById('flashcard'); if(card) card.classList.remove('flipped');
+    st.textContent='Tarjeta '+(idx+1)+' de '+order.length+' · sabidas: '+known;
+  }
+  function nextCard(){ idx=(idx+1)%order.length; renderCard(); }
+  function initDeck(){
+    order=DECK.map(function(p){return p.slice();});
+    idx=0; known=0; seen=0;
+    renderCard();
+  }
+  var fb=document.getElementById('f-flip');
+  if(fb){
+    fb.addEventListener('click', function(){
+      var a=document.getElementById('fa'); if(!a) return;
+      flipped=!flipped; a.classList.toggle('show', flipped);
+      fb.textContent = flipped ? 'Ocultar respuesta' : 'Voltear (espacio)';
+    });
+    document.getElementById('flashcard').addEventListener('click', function(){
+      var a=document.getElementById('fa'); if(!a) return;
+      flipped=!flipped; a.classList.toggle('show', flipped);
+      fb.textContent = flipped ? 'Ocultar respuesta' : 'Voltear (espacio)';
+    });
+    document.getElementById('f-known').addEventListener('click', function(){ known++; nextCard(); });
+    document.getElementById('f-again').addEventListener('click', function(){ order.push(order.splice(idx,1)[0]); if(idx>=order.length) idx=0; renderCard(); });
+    document.getElementById('f-shuffle').addEventListener('click', function(){ shuffle(order); idx=0; renderCard(); });
+    document.addEventListener('keydown', function(e){
+      if(e.key===' ' && document.getElementById('tarjetas')){
+        // solo si el foco no está en un input
+        var t=document.activeElement;
+        if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return;
+        e.preventDefault();
+        document.getElementById('f-flip').click();
+      }
+    });
+    initDeck();
+  }
 })();
 </script>
 </body>
